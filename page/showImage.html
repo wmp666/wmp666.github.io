@@ -71,19 +71,17 @@
                 <p>诶嘿</p>
             </div>
 
-            <div class="site-grid">
-
-                <!-- 图片将在后续添加 -->
-                <div class="site-cell-full">
-                    <div class="layui-card site-card">
-                        <!-- 占位块需居中，此处用最小内联样式，未新增全局 CSS -->
-                        <div class="layui-card-body" style="text-align: center; padding: 48px 20px;">
-                            <div class="site-card-icon"><i class="layui-icon layui-icon-picture"></i></div>
-                            <p>暂无图片，敬请期待...</p>
+            <div id="gallery-root">
+                <div class="site-grid" id="gallery-loading">
+                    <div class="site-cell-full">
+                        <div class="layui-card site-card">
+                            <div class="layui-card-body" style="text-align: center; padding: 48px 20px;">
+                                <div class="site-card-icon"><i class="layui-icon layui-icon-picture"></i></div>
+                                <p id="gallery-status-text">正在加载图库...</p>
+                            </div>
                         </div>
                     </div>
                 </div>
-
             </div>
         </div>
         <footer class="site-footer">© 2026-现在 wmp666</footer>
@@ -93,6 +91,7 @@
 
 <script src="../layui/layui.js"></script>
 <script src="../script.js"></script>
+<script src="gallery.js"></script>
 <script>
     layui.use(['element', 'layer', 'form'], function () {});
 </script>

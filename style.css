@@ -1,77 +1,164 @@
 /* ==========================================================================
-   wmp666 个人主页 · 站点主题（LayUI 2.13.9 本地化）
-   结构：变量 → 基础 → LayUI 主题覆盖 → 布局骨架 → 公共组件 → 响应式
-   公共类命名已与后续页面约定，请勿改名。
+   wmp666 个人主页 · 站点主题（浅色 / 深色 / 跟随系统）
    ========================================================================== */
 
-/* ---------- 1. 主题变量（后续页面复用，名字不要改） ---------- */
-:root {
-    --primary-blue: #2196F3;
-    --blue-light: #64B5F6;
-    --blue-dark: #1976D2;
-    --blue-hover: #42A5F5;
-    --background: #F5F9FF;
-    --card-bg: #FFFFFF;
-    --text-color: #333;
-    --text-light: #666;
-    --border-color: #E3F2FD;
-    --warning: #FF9800;
+/* ---------- 1. 主题变量 ---------- */
+:root,
+html[data-theme="light"] {
+    --primary-blue: #3b82f6;
+    --blue-light: #60a5fa;
+    --blue-dark: #2563eb;
+    --blue-hover: #60a5fa;
 
-    /* 内部派生变量 */
-    --text-on-blue: #FFFFFF;
-    --shadow: rgba(33, 150, 243, 0.10);
-    --shadow-strong: rgba(33, 150, 243, 0.20);
-    --success: #4CAF50;
-    --error: #F44336;
-    --primary-warning: #FF9800;
-    --radius: 12px;
+    --background: #f5f8ff;
+    --card-bg: #ffffff;
+    --surface-muted: #eef3fb;
+    --header-bg: rgba(255, 255, 255, 0.86);
+
+    --text-color: #0f172a;
+    --text-light: #64748b;
+    --text-on-blue: #ffffff;
+    --border-color: #e2e8f0;
+
+    --warning: #d97706;
+    --warning-bg: rgba(217, 119, 6, 0.10);
+    --success: #16a34a;
+    --error: #dc2626;
+    --primary-warning: #d97706;
+
+    --verline-color: #1d4ed8;
+    --group-label: #2563eb;
+    --code-bg: #eef2f7;
+
+    --shadow: rgba(15, 23, 42, 0.06);
+    --shadow-strong: rgba(15, 23, 42, 0.13);
+    --radius: 16px;
     --header-height: 60px;
 }
 
+html[data-theme="dark"] {
+    --primary-blue: #60a5fa;
+    --blue-light: #93c5fd;
+    --blue-dark: #3b82f6;
+    --blue-hover: #93c5fd;
+
+    --background: #0b1020;
+    --card-bg: #121826;
+    --surface-muted: #1b2438;
+    --header-bg: rgba(18, 24, 38, 0.86);
+
+    --text-color: #e5edf8;
+    --text-light: #94a3b8;
+    --text-on-blue: #ffffff;
+    --border-color: #253047;
+
+    --warning: #fbbf24;
+    --warning-bg: rgba(251, 191, 36, 0.12);
+    --success: #4ade80;
+    --error: #f87171;
+    --primary-warning: #fbbf24;
+
+    --verline-color: #93c5fd;
+    --group-label: #93c5fd;
+    --code-bg: #1e293b;
+
+    --shadow: rgba(0, 0, 0, 0.35);
+    --shadow-strong: rgba(0, 0, 0, 0.55);
+}
+
 /* ---------- 2. 基础 ---------- */
-html,
-body {
+* {
+    box-sizing: border-box;
+}
+
+html {
     height: 100%;
+    background: var(--background);
+    scroll-behavior: smooth;
 }
 
 body {
-    font-family: "Segoe UI", "Microsoft YaHei", "PingFang SC", -apple-system, sans-serif;
-    background: linear-gradient(135deg, var(--background) 0%, var(--border-color) 100%);
+    height: 100%;
+    margin: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont,
+        "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+        "Microsoft YaHei", sans-serif;
+    background: transparent;
     color: var(--text-color);
     line-height: 1.6;
     font-size: 14px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    position: relative;
+    isolation: isolate;
+}
+
+/* 背景环境光 */
+body::before {
+    content: "";
+    position: fixed;
+    inset: -15%;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(40% 35% at 15% 10%, rgba(59, 130, 246, 0.16), transparent 70%),
+        radial-gradient(35% 35% at 85% 15%, rgba(139, 92, 246, 0.12), transparent 70%),
+        radial-gradient(45% 40% at 50% 100%, rgba(56, 189, 248, 0.14), transparent 70%);
+    animation: bgDrift 24s ease-in-out infinite alternate;
+}
+
+html[data-theme="dark"] body::before {
+    opacity: 0.65;
+    background:
+        radial-gradient(40% 35% at 15% 10%, rgba(37, 99, 235, 0.28), transparent 70%),
+        radial-gradient(35% 35% at 85% 15%, rgba(124, 58, 237, 0.22), transparent 70%),
+        radial-gradient(45% 40% at 50% 100%, rgba(14, 165, 233, 0.20), transparent 70%);
+}
+
+@keyframes bgDrift {
+    to {
+        transform: translate3d(0, -3%, 0) scale(1.06);
+    }
 }
 
 a {
     text-decoration: none;
+    color: var(--primary-blue);
 }
 
 img {
     max-width: 100%;
 }
 
-.blue-text {
+code {
+    background: var(--code-bg);
     color: var(--primary-blue);
-    font-weight: 600;
-    animation: colorShift 4s ease-in-out infinite;
+    padding: 1px 5px;
+    border-radius: 4px;
+    font-size: 0.9em;
 }
 
-@keyframes colorShift {
-    0%, 100% {
-        color: var(--primary-blue);
-        text-shadow: 0 0 10px rgba(33, 150, 243, 0.3);
+::selection {
+    background: rgba(59, 130, 246, 0.28);
+}
+
+/* 渐变流动文字 */
+@supports ((-webkit-background-clip: text) or (background-clip: text)) {
+    .blue-text {
+        background: linear-gradient(90deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6);
+        background-size: 300% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        text-shadow: none;
+        font-weight: 600;
+        animation: gradientFlow 8s linear infinite;
     }
-    25% {
-        color: var(--blue-dark);
-        text-shadow: 0 0 15px rgba(25, 118, 210, 0.4);
-    }
-    50% {
-        color: var(--blue-hover);
-        text-shadow: 0 0 20px rgba(66, 165, 245, 0.5);
-    }
-    75% {
-        color: var(--blue-light);
-        text-shadow: 0 0 15px rgba(100, 181, 246, 0.4);
+
+    @keyframes gradientFlow {
+        to {
+            background-position: 300% center;
+        }
     }
 }
 
@@ -86,45 +173,64 @@ img {
     }
 }
 
-/* ---------- 3. LayUI 主题覆盖：把默认深绿全部换成本站蓝色 ---------- */
+/* ---------- 3. LayUI 主题覆盖 ---------- */
 
 /* 按钮 */
 .layui-btn {
     background-color: var(--primary-blue);
-    border-radius: 6px;
-    box-shadow: 0 4px 10px var(--shadow);
-    transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+    border-radius: 8px;
+    border: none;
+    font-family: inherit;
+    transition: background-color 0.25s ease, box-shadow 0.25s ease, transform 0.2s ease, border-color 0.2s ease;
 }
 
-.layui-btn:hover {
-    background-color: var(--blue-hover);
-    box-shadow: 0 6px 14px var(--shadow-strong);
+.layui-btn:not(.layui-btn-primary) {
+    background: linear-gradient(135deg, #3b82f6, #2563eb);
+    color: var(--text-on-blue);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.28),
+        inset 0 1px 0 rgba(255, 255, 255, 0.25);
 }
 
-.layui-btn:active {
-    background-color: var(--blue-dark);
-    transform: translateY(1px);
+.layui-btn:not(.layui-btn-primary):hover {
+    background: linear-gradient(135deg, #60a5fa, #3b82f6);
+    box-shadow: 0 6px 18px rgba(59, 130, 246, 0.38),
+        inset 0 1px 0 rgba(255, 255, 255, 0.30);
+    transform: translateY(-1px);
 }
 
-/* .layui-btn-normal 在本站语义即"主色按钮" */
-.layui-btn.layui-btn-normal {
-    background-color: var(--primary-blue);
-}
-
-.layui-btn.layui-btn-normal:hover {
-    background-color: var(--blue-hover);
+.layui-btn:not(.layui-btn-primary):active {
+    transform: translateY(0);
+    background: linear-gradient(135deg, #2563eb, #1d4ed8);
 }
 
 .layui-btn.layui-btn-primary {
-    background-color: var(--card-bg);
-    border-color: var(--border-color);
+    background-color: var(--surface-muted);
+    border: 1px solid var(--border-color);
     color: var(--text-color);
     box-shadow: none;
 }
 
 .layui-btn.layui-btn-primary:hover {
-    border-color: var(--blue-light);
+    border-color: var(--primary-blue);
     color: var(--primary-blue);
+    background-color: var(--surface-muted);
+}
+
+.layui-btn.layui-btn-sm {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    height: 32px;
+    line-height: 32px;
+    padding: 0 14px;
+    font-size: 13px;
+    border-radius: 8px;
+}
+
+.layui-btn .layui-icon {
+    font-size: 14px;
+    margin-right: 0;
 }
 
 /* 侧边导航树 */
@@ -139,24 +245,25 @@ img {
     color: var(--primary-blue);
 }
 
-/* 顶部主导航的选中态：LayUI 官方 3px 指示条 + 站点主色 */
+/* 顶部主导航：禁用 LayUI 滑块，改纯 CSS 下划线 */
 .site-nav-main .layui-nav-bar,
+.site-nav-main .layui-nav-item:after,
 .site-nav-main .layui-this:after {
-    background-color: var(--primary-blue);
+    display: none !important;
 }
 
-.site-nav-main .layui-nav-item.layui-this > a {
-    color: var(--primary-blue);
+.site-nav-main .layui-this > a {
+    color: var(--primary-blue) !important;
     font-weight: 600;
 }
 
-/* 顶部横向导航 */
+/* 顶部横向导航通用 */
 .layui-nav .layui-nav-item > a:hover {
     background-color: transparent;
     color: var(--primary-blue);
 }
 
-/* 右上角是入口按钮，不需要 layui 的选中指示条 */
+/* 右上角入口按钮不需要选中条 */
 .site-nav-right .layui-nav-bar,
 .site-nav-right .layui-nav-item:after,
 .site-nav-right .layui-this:after {
@@ -167,14 +274,21 @@ img {
 .layui-input,
 .layui-textarea,
 .layui-select-title input {
+    background-color: var(--card-bg);
+    color: var(--text-color);
     border-color: var(--border-color);
-    border-radius: 6px;
+    border-radius: 8px;
+}
+
+.layui-input::placeholder,
+.layui-textarea::placeholder {
+    color: var(--text-light);
 }
 
 .layui-input:focus,
 .layui-textarea:focus {
     border-color: var(--primary-blue) !important;
-    box-shadow: 0 0 0 3px var(--shadow);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.16);
 }
 
 .layui-form-checked[lay-skin="primary"] > i {
@@ -185,8 +299,9 @@ img {
 /* 折叠面板 */
 .layui-collapse {
     border-color: var(--border-color);
-    border-radius: 8px;
+    border-radius: 10px;
     overflow: hidden;
+    background: transparent;
 }
 
 .layui-colla-item {
@@ -194,33 +309,51 @@ img {
 }
 
 .layui-colla-title {
-    background-color: var(--background);
+    height: 40px;
+    line-height: 40px;
+    padding: 0 14px 0 36px;
+    background-color: var(--surface-muted);
     color: var(--text-color);
+    font-size: 13px;
+    font-weight: 500;
+    border-bottom: 1px solid var(--border-color);
+    transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .layui-colla-title:hover {
     color: var(--primary-blue);
 }
 
+.layui-colla-title .layui-colla-icon {
+    left: 14px;
+    color: currentColor;
+}
+
 .layui-colla-content {
+    background-color: var(--card-bg);
     color: var(--text-light);
+    padding: 12px 14px;
+    border-top: 1px solid var(--border-color);
 }
 
 /* layer 弹层 */
 .layui-layer {
     border-radius: var(--radius);
     overflow: hidden;
-    box-shadow: 0 12px 32px rgba(25, 118, 210, 0.22);
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    box-shadow: 0 16px 40px rgba(15, 23, 42, 0.22);
 }
 
 .layui-layer-title {
-    background-color: var(--primary-blue) !important;
-    color: var(--text-on-blue) !important;
-    border-bottom: none !important;
+    background-color: var(--surface-muted) !important;
+    color: var(--text-color) !important;
+    border-bottom: 1px solid var(--border-color) !important;
+    font-weight: 600;
 }
 
 .layui-layer-setwin span {
-    color: var(--text-on-blue);
+    color: var(--text-color);
 }
 
 .layui-layer-btn .layui-layer-btn0 {
@@ -229,31 +362,49 @@ img {
 }
 
 .layui-layer-msg {
-    border-radius: 8px;
+    border-radius: 10px;
+    background-color: var(--card-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
 }
 
 /* 卡片 */
 .layui-card {
     border-radius: var(--radius);
+    background-color: var(--card-bg);
+    color: var(--text-color);
 }
 
-/* 零散控件保持蓝色语义 */
+.layui-card-header {
+    color: var(--text-color);
+    border-bottom-color: var(--border-color);
+}
+
+/* 徽章 */
 .layui-badge {
     background-color: var(--primary-blue);
 }
 
-/* ---------- 4. 布局骨架：顶部导航栏 ---------- */
+/* ---------- 4. 顶部导航栏骨架 ---------- */
 .layui-layout-admin .layui-header.site-header,
 .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
     display: flex;
     align-items: center;
-    background-color: var(--card-bg);
+    height: var(--header-height);
+    background-color: var(--header-bg);
+    -webkit-backdrop-filter: blur(12px) saturate(1.4);
+    backdrop-filter: blur(12px) saturate(1.4);
     border-bottom: 1px solid var(--border-color);
-    box-shadow: 0 1px 6px var(--shadow);
+    box-shadow: 0 1px 0 rgba(15, 23, 42, 0.04),
+        0 8px 24px -16px rgba(15, 23, 42, 0.18);
     z-index: 1001;
 }
 
-/* 手机端菜单按钮（桌面端隐藏） */
+/* 手机端菜单按钮 */
 .nav-toggle {
     display: none;
     flex: 0 0 auto;
@@ -272,7 +423,7 @@ img {
 }
 
 .nav-toggle:hover {
-    background-color: var(--border-color);
+    background-color: var(--surface-muted);
 }
 
 .site-logo {
@@ -284,28 +435,35 @@ img {
     font-size: 15px;
     color: var(--text-color);
     white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 .site-logo:hover {
     color: var(--primary-blue);
 }
 
-/* 主导航：跟在 logo 后横向排列 */
+/* 主导航 */
 .site-nav-main.layui-nav {
     flex: 1 1 auto;
     display: flex;
     align-items: center;
     height: 100%;
-    padding: 0;
+    min-width: 0;
+    padding: 0 225px 0 0;
     background: transparent;
     font-size: 14px;
+    overflow: hidden;
 }
 
 .site-nav-main .layui-nav-item {
     line-height: var(--header-height);
+    position: relative;
+    flex: 0 0 auto;
 }
 
 .site-nav-main .layui-nav-item > a {
+    position: relative;
     display: flex;
     align-items: center;
     height: var(--header-height);
@@ -325,24 +483,42 @@ img {
     font-size: 17px;
 }
 
+/* 导航激活项底部指示条（单条，不再错位） */
+.site-nav-main .layui-nav-item.layui-this > a::after,
+.site-nav-main .layui-nav-item.active > a::after {
+    content: "";
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 0;
+    height: 3px;
+    border-radius: 999px 999px 0 0;
+    background: var(--primary-blue);
+}
+
+/* 右上角图标组 */
 .site-nav-right.layui-nav {
     position: absolute;
     right: 0;
     top: 0;
     height: 100%;
-    padding: 0 15px;
-    background: transparent;
+    padding: 0 12px;
+    background: transparent !important;
     display: flex;
     align-items: center;
 }
 
 .site-nav-right .layui-nav-item {
     line-height: var(--header-height);
-    padding: 0 2px;
+    padding: 0;
+    position: relative;
 }
 
 .site-nav-right .layui-nav-item > a {
-    padding: 0 12px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 10px;
     color: var(--text-light);
     transition: color 0.2s ease;
 }
@@ -358,11 +534,10 @@ img {
 
 .site-svg-icon {
     display: block;
-    vertical-align: middle;
     color: currentColor;
 }
 
-/* 页脚版权 */
+/* 页脚 */
 .site-footer {
     padding: 16px 22px 26px;
     text-align: center;
@@ -383,19 +558,74 @@ img {
     box-sizing: border-box;
 }
 
-/* ---------- 5. 公共组件（后续页面复用） ---------- */
-.site-body .page-section {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 26px 22px 40px;
-    animation: fadeInUp 0.45s ease both;
+/* ---------- 5. 主题切换器（展开三按钮） ---------- */
+.site-nav-right .site-theme-item {
+    display: flex;
+    align-items: center;
+    height: var(--header-height);
+    line-height: 1;
+    padding: 0;
+    margin-left: 4px;
+    position: relative;
 }
 
+.site-theme-switch {
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 3px;
+    border-radius: 10px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border-color);
+}
+
+.site-theme-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 0;
+    border-radius: 7px;
+    background: transparent;
+    color: var(--text-light);
+    cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.site-theme-btn:hover {
+    color: var(--primary-blue);
+}
+
+.site-theme-btn:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 1px;
+}
+
+.site-theme-btn.is-active {
+    background: var(--card-bg);
+    color: var(--primary-blue);
+    box-shadow: 0 1px 3px var(--shadow);
+}
+
+.site-theme-btn svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+}
+
+/* ---------- 6. 公共内容组件 ---------- */
+.site-body .page-section,
 .page-section {
     max-width: 1080px;
     margin: 0 auto;
     padding: 26px 22px 40px;
     box-sizing: border-box;
+}
+
+.site-body .page-section {
+    animation: fadeInUp 0.45s ease both;
 }
 
 .page-header {
@@ -406,7 +636,7 @@ img {
     font-size: 20px;
     font-weight: 600;
     color: var(--text-color);
-    margin-bottom: 8px;
+    margin: 0 0 8px;
     display: flex;
     align-items: center;
     gap: 8px;
@@ -421,13 +651,13 @@ img {
 .page-header .desc {
     font-size: 13px;
     color: var(--text-light);
-    margin: 0;
+    margin: 0 0 4px;
 }
 
 .site-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-    gap: 15px;
+    gap: 16px;
     align-items: stretch;
     width: 100%;
     margin-bottom: 4px;
@@ -435,34 +665,75 @@ img {
 
 .site-grid > * {
     min-width: 0;
+    height: 100%;
 }
 
-/* 整行占位（如 showImage.html 的单张占位卡） */
 .site-grid > .site-cell-full {
     grid-column: 1 / -1;
 }
 
-/* 同一行卡片等高：交给 grid 拉伸，卡片自身撑满单元格 */
 .site-grid .site-card.layui-card {
     height: 100%;
     margin-bottom: 0;
+    display: flex;
+    flex-direction: column;
 }
 
 .site-card.layui-card {
-    margin-bottom: 15px;
+    margin-bottom: 16px;
     background-color: var(--card-bg);
-    border: 1px solid var(--border-color);
-    box-shadow: 0 6px 18px var(--shadow);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    border: 1px solid rgba(15, 23, 42, 0.06);
+    box-shadow: 0 1px 2px var(--shadow),
+        0 10px 30px -14px var(--shadow-strong);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+        box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+html[data-theme="dark"] .site-card.layui-card {
+    border-color: rgba(255, 255, 255, 0.07);
 }
 
 .site-card.layui-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 26px var(--shadow-strong);
+    transform: translateY(-4px);
+    border-color: rgba(59, 130, 246, 0.38);
+    box-shadow: 0 1px 2px var(--shadow),
+        0 18px 44px -18px rgba(59, 130, 246, 0.35);
 }
 
 .site-card .layui-card-body {
     padding: 20px;
+    flex: 1 1 auto;
+}
+
+/* 卡片标题：修复深色模式看不见 + 白线问题 */
+.site-card .layui-card-header {
+    height: auto;
+    line-height: 1.4;
+    padding: 4px 20px 12px;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+/* 卡片内普通文本间距 */
+.site-card .layui-card-body > p {
+    margin: 0 0 8px;
+}
+
+.site-card .layui-card-body > p:last-child {
+    margin-bottom: 0;
+}
+
+/* 卡片内普通链接（HighFC OS / Isotopic2048 等） */
+.site-card .layui-card-body a:not(.layui-btn):not(.layui-card-header) {
+    color: var(--primary-blue);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+}
+
+.site-card .layui-card-body a:not(.layui-btn):not(.layui-card-header):hover {
+    color: var(--blue-hover);
 }
 
 .site-card-icon {
@@ -472,11 +743,12 @@ img {
     width: 44px;
     height: 44px;
     border-radius: 50%;
-    background: linear-gradient(135deg, var(--primary-blue), var(--blue-light));
+    background: linear-gradient(135deg, #3b82f6, #6366f1);
     color: var(--text-on-blue);
     font-size: 20px;
     margin-bottom: 12px;
-    box-shadow: 0 4px 12px var(--shadow-strong);
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.35);
 }
 
 .site-card-icon .layui-icon {
@@ -484,7 +756,6 @@ img {
     color: inherit;
 }
 
-/* 直接挂在 .layui-card 下的图标不与卡片左上圆角重叠 */
 .site-card > .site-card-icon {
     margin: 16px 0 2px 20px;
 }
@@ -493,8 +764,8 @@ img {
     display: inline-block;
     font-size: 12px;
     line-height: 1.5;
-    color: var(--blue-dark);
-    opacity: 0.75;
+    color: var(--verline-color);
+    opacity: 0.9;
 }
 
 .site-warning {
@@ -502,36 +773,72 @@ img {
     font-size: 12px;
     line-height: 1.5;
     color: var(--warning);
+    background: var(--warning-bg);
+    padding: 2px 6px;
+    border-radius: 6px;
+    margin: 2px 0 6px;
 }
 
 .site-group-label {
     display: block;
     font-size: 12px;
     font-weight: 600;
-    color: var(--blue-dark);
-    letter-spacing: 0.5px;
-    margin: 12px 0 6px;
+    color: var(--group-label);
+    letter-spacing: 0.4px;
+    margin: 14px 0 8px;
+}
+
+/* 修复：开始游戏按钮 + 折叠面板间距与对齐 */
+.site-card .layui-card-body > .site-group-label + .layui-btn {
+    margin-top: 0;
+}
+
+.site-card .layui-card-body > .layui-btn {
+    margin: 0 8px 10px 0;
+    vertical-align: middle;
+}
+
+.site-card .layui-card-body > .layui-btn:last-child {
+    margin-bottom: 0;
+}
+
+.site-card .layui-card-body > .layui-collapse {
+    margin-top: 10px;
 }
 
 .site-link-group {
     display: flex;
     flex-wrap: wrap;
-    gap: 8px 12px;
+    align-items: center;
+    gap: 8px;
 }
 
-/* 只给普通链接上色，按钮（layui-btn）保留 layui 自己的文字色 */
+.site-link-group + .site-link-group {
+    margin-top: 8px;
+}
+
+.site-link-group .layui-btn {
+    margin: 0;
+}
+
 .site-link-group a:not(.layui-btn) {
     font-size: 13px;
     color: var(--primary-blue);
     transition: color 0.2s ease;
+    background-image: linear-gradient(90deg, var(--primary-blue), var(--primary-blue));
+    background-size: 0 1px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 0.25s ease, color 0.2s ease;
 }
 
 .site-link-group a:not(.layui-btn):hover {
-    color: var(--blue-dark);
-    text-decoration: underline;
+    color: var(--blue-hover);
+    background-size: 100% 1px;
+    text-decoration: none;
 }
 
-/* ---------- 6. 首页头像 ---------- */
+/* ---------- 7. 首页 Hero / 头像 ---------- */
 .avatar-container {
     position: relative;
     width: 150px;
@@ -579,6 +886,9 @@ img {
     max-width: 720px;
     margin-left: auto;
     margin-right: auto;
+    background:
+        radial-gradient(120% 120% at 50% 0%, rgba(59, 130, 246, 0.10), transparent 60%),
+        var(--card-bg);
 }
 
 .hero-card.layui-card .layui-card-body {
@@ -606,7 +916,7 @@ img {
     margin: 0;
 }
 
-/* ---------- 7. 访问验证弹层 ---------- */
+/* ---------- 8. 访问验证弹层 ---------- */
 .site-access {
     padding: 20px 22px;
 }
@@ -642,7 +952,25 @@ img {
     margin: 0;
 }
 
-/* ---------- 8. 响应式 ---------- */
+/* ---------- 9. 滚动条 ---------- */
+*::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+}
+
+*::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, 0.35);
+    border-radius: 10px;
+    border: 2px solid transparent;
+    background-clip: padding-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, 0.55);
+    background-clip: padding-box;
+}
+
+/* ---------- 10. 响应式 ---------- */
 @media (max-width: 768px) {
     .nav-toggle {
         display: block;
@@ -650,25 +978,30 @@ img {
     }
 
     .site-logo {
-        padding: 0 10px 0 6px;
+        padding: 0 8px 0 6px;
         font-size: 14px;
+        max-width: calc(100% - 250px);
     }
 
     .logo-sub {
         display: none;
     }
 
+    .site-nav-right.layui-nav {
+        padding: 0 4px;
+    }
+
     .site-nav-right .layui-nav-item > a {
-        padding: 0 9px;
+        padding: 0 6px;
     }
 
     .site-nav-right .layui-icon,
     .site-svg-icon {
         font-size: 18px;
+        width: 18px;
+        height: 18px;
     }
 
-    /* 主导航收起为下拉面板，点汉堡按钮展开。
-       选择器需压过 layui 的 `.layui-layout-admin .layui-header .layui-nav{background:0 0}` */
     .layui-layout-admin .site-header .site-nav-main.layui-nav {
         position: absolute;
         top: var(--header-height);
@@ -678,11 +1011,13 @@ img {
         flex-direction: column;
         align-items: stretch;
         height: auto;
+        min-width: auto;
         padding: 6px 0;
         background-color: var(--card-bg);
         border-bottom: 1px solid var(--border-color);
         box-shadow: 0 10px 24px var(--shadow-strong);
         z-index: 1002;
+        overflow: visible;
     }
 
     .site-header.nav-open .site-nav-main.layui-nav {
@@ -698,13 +1033,34 @@ img {
         padding: 13px 20px;
     }
 
-    .site-nav-main .layui-this:after {
+    .site-nav-main .layui-nav-item.layui-this > a::after,
+    .site-nav-main .layui-nav-item.active > a::after {
         display: none;
     }
 
-    .layui-layout-admin .site-body {
-        left: 0;
+    .site-nav-main .layui-nav-item.layui-this > a,
+    .site-nav-main .layui-nav-item.active > a {
+        background-color: var(--surface-muted);
     }
+	
+	.site-nav-right .site-theme-item {
+    margin-left: 2px;
+}
+
+.site-theme-switch {
+    padding: 2px;
+    gap: 1px;
+}
+
+.site-theme-btn {
+    width: 26px;
+    height: 26px;
+}
+
+.site-theme-btn svg {
+    width: 14px;
+    height: 14px;
+}
 
     .site-body .page-section,
     .page-section {
@@ -726,9 +1082,51 @@ img {
 }
 
 @media (prefers-reduced-motion: reduce) {
+    body::before,
     .blue-text,
     .avatar-ring,
     .site-body .page-section {
         animation: none;
+    }
+}
+
+/* ============================================================
+   修复：恢复顶部导航 LayUI 滑动条（划入特效）
+   ============================================================ */
+
+/* 1. 允许滑块显示，不被裁剪 */
+.site-nav-main.layui-nav {
+    overflow: visible;
+}
+
+/* 2. 隐藏 LayUI 静态下划线，避免和滑块叠成双线 */
+.site-nav-main .layui-nav-item:after,
+.site-nav-main .layui-this:after {
+    display: none !important;
+}
+
+/* 3. 恢复滑动条，并固定到导航底部 */
+.site-nav-main .layui-nav-bar {
+    display: block !important;
+    top: auto !important;
+    bottom: 0 !important;
+    height: 3px !important;
+    background-color: var(--primary-blue) !important;
+    border-radius: 999px 999px 0 0;
+    opacity: 1 !important;
+    transition: left 0.3s ease, width 0.3s ease,
+                background-color 0.2s ease, opacity 0.2s ease;
+}
+
+/* 4. 去掉上一版新增的静态 ::after 指示条 */
+.site-nav-main .layui-nav-item.layui-this > a::after,
+.site-nav-main .layui-nav-item.active > a::after {
+    display: none !important;
+}
+
+/* 5. 移动端下拉菜单里不需要滑块 */
+@media (max-width: 768px) {
+    .site-nav-main .layui-nav-bar {
+        display: none !important;
     }
 }

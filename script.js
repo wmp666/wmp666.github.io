@@ -7,11 +7,16 @@
 
     var EMAIL = '2134868121@qq.com';
 
-    /** 访问码 -> 目标页 */
     var ACCESS_ROUTES = {
         '260328081011': 'game/askQuestion.html',
         'test': 'test.html',
     };
+
+    /* ---------- 主题存储 ---------- */
+    var THEME_KEY = 'wmp666-theme-mode';
+    var THEME_NAME_PREFIX = 'wmp666-theme:';
+    var THEME_COOKIE = 'wmp666-theme';
+    var THEME_MODES = ['system', 'light', 'dark'];
 
     /* ------------------------------------------------------------------ */
     /* 小工具                                                              */
@@ -37,16 +42,20 @@
         }
     }
 
+    function closest(el, selector) {
+        while (el && el !== document) {
+            if (el.nodeType === 1 && el.matches && el.matches(selector)) return el;
+            el = el.parentNode;
+        }
+        return null;
+    }
+
     function hasLayui() {
         return typeof window.layui !== 'undefined'
             && window.layui
             && typeof window.layui.use === 'function';
     }
 
-    /**
-     * layui 存在时才执行 cb(layer)；返回是否真的执行了。
-     * 页面没引入 layui.js 时静默跳过，不抛错。
-     */
     function withLayer(callback) {
         if (!hasLayui()) return false;
         try {
@@ -67,13 +76,182 @@
         return true;
     }
 
-    /** 轻提示：优先 layer.msg，退化到 console，绝不抛错 */
     function notify(text) {
         var handled = withLayer(function (layer) {
             layer.msg(text);
         });
         if (!handled) console.log('[site]', text);
     }
+
+    /* ------------------------------------------------------------------ */
+    /* 主题切换（跟随系统 / 浅色 / 深色）                                    */
+    /* ------------------------------------------------------------------ */
+
+    function getSystemTheme() {
+        try {
+            if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+                return 'dark';
+            }
+        } catch (e) {}
+        return 'light';
+    }
+
+    function normalizeThemeMode(mode) {
+        return THEME_MODES.indexOf(mode) !== -1 ? mode : 'system';
+    }
+
+    function getStoredThemeMode() {
+        var mode = null;
+
+        // 1) localStorage（部署后同源全站共享）
+        try {
+            if (window.localStorage) {
+                mode = window.localStorage.getItem(THEME_KEY);
+            }
+        } catch (e) {}
+
+        // 2) window.name 兜底：file:// 同标签页跳转时可携带
+        if (!mode) {
+            try {
+                if (window.name && window.name.indexOf(THEME_NAME_PREFIX) === 0) {
+                    mode = window.name.slice(THEME_NAME_PREFIX.length);
+                }
+            } catch (e) {}
+        }
+
+        // 3) cookie 兜底
+        if (!mode) {
+            try {
+                var m = document.cookie.match(/(?:^|;\s*)wmp666-theme=([^;]+)/);
+                if (m) mode = decodeURIComponent(m[1]);
+            } catch (e) {}
+        }
+
+        return normalizeThemeMode(mode);
+    }
+
+    function saveThemeMode(mode) {
+        var n = normalizeThemeMode(mode);
+        try {
+            if (window.localStorage) window.localStorage.setItem(THEME_KEY, n);
+        } catch (e) {}
+        try {
+            document.cookie = THEME_COOKIE + '=' + encodeURIComponent(n)
+                + '; path=/; max-age=31536000; SameSite=Lax';
+        } catch (e) {}
+        try {
+            window.name = THEME_NAME_PREFIX + n;
+        } catch (e) {}
+    }
+
+    function resolveTheme(mode) {
+        return mode === 'system' ? getSystemTheme() : mode;
+    }
+
+    function applyThemeMode(mode, persist) {
+        var normalized = normalizeThemeMode(mode);
+        var resolved = resolveTheme(normalized);
+        var root = document.documentElement;
+
+        if (root) {
+            root.setAttribute('data-theme-mode', normalized);
+            root.setAttribute('data-theme', resolved);
+            root.style.colorScheme = resolved;
+        }
+
+        if (persist) saveThemeMode(normalized);
+        updateThemeUI(normalized);
+        return resolved;
+    }
+
+    function getModeLabel(mode) {
+        if (mode === 'light') return '浅色';
+        if (mode === 'dark') return '深色';
+        return '跟随系统';
+    }
+
+    function getThemeIconSvg(mode) {
+        if (mode === 'light') {
+            return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>';
+        }
+        if (mode === 'dark') {
+            return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"></path></svg>';
+        }
+        return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"></rect><path d="M8 21h8M12 17v4"></path></svg>';
+    }
+
+    function updateThemeUI(mode) {
+        var normalized = normalizeThemeMode(mode);
+        qsa('.site-theme-btn').forEach(function (btn) {
+            var active = btn.getAttribute('data-theme-mode') === normalized;
+            btn.classList.toggle('is-active', active);
+            btn.setAttribute('aria-checked', active ? 'true' : 'false');
+            btn.setAttribute('title', getModeLabel(btn.getAttribute('data-theme-mode')));
+        });
+    }
+
+    function buildThemeSwitcher() {
+        var item = document.createElement('li');
+        item.className = 'site-theme-item';
+        item.id = 'theme-item';
+        item.innerHTML = [
+            '<div class="site-theme-switch" role="radiogroup" aria-label="主题切换">',
+            '  <button type="button" class="site-theme-btn" role="radio" data-theme-mode="system" aria-checked="false" title="跟随系统">',
+            '    ' + getThemeIconSvg('system'),
+            '  </button>',
+            '  <button type="button" class="site-theme-btn" role="radio" data-theme-mode="light" aria-checked="false" title="浅色">',
+            '    ' + getThemeIconSvg('light'),
+            '  </button>',
+            '  <button type="button" class="site-theme-btn" role="radio" data-theme-mode="dark" aria-checked="false" title="深色">',
+            '    ' + getThemeIconSvg('dark'),
+            '  </button>',
+            '</div>'
+        ].join('\n');
+        return item;
+    }
+
+    function initTheme() {
+        var currentMode = getStoredThemeMode();
+        applyThemeMode(currentMode, false);
+
+        var navRight = qs('.site-nav-right');
+        if (navRight && !byId('theme-item')) {
+            navRight.appendChild(buildThemeSwitcher());
+        }
+
+        var switcher = byId('theme-item');
+        if (switcher) {
+            switcher.addEventListener('click', function (event) {
+                var btn = closest(event.target, '.site-theme-btn');
+                if (!btn) return;
+                var mode = btn.getAttribute('data-theme-mode');
+                applyThemeMode(mode, true);
+            });
+        }
+
+        // 切换器建好后再刷一次激活态
+        updateThemeUI(currentMode);
+
+        // 跟随系统时监听系统变化
+        try {
+            if (window.matchMedia) {
+                var media = window.matchMedia('(prefers-color-scheme: dark)');
+                var listener = function () {
+                    if (getStoredThemeMode() === 'system') {
+                        applyThemeMode('system', false);
+                    }
+                };
+                if (typeof media.addEventListener === 'function') {
+                    media.addEventListener('change', listener);
+                } else if (typeof media.addListener === 'function') {
+                    media.addListener(listener);
+                }
+            }
+        } catch (e) {}
+    }
+
+    // 尽早应用一次，避免首屏闪烁
+    applyThemeMode(getStoredThemeMode(), false);
 
     /* ------------------------------------------------------------------ */
     /* 顶部导航（手机端下拉面板）                                            */
@@ -319,6 +497,7 @@
 
     function start() {
         fadeIn();
+        initTheme();
         initNavbar();
         initHeaderActions();
     }
