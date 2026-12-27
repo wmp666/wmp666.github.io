@@ -1130,3 +1130,294 @@ html[data-theme="dark"] .site-card.layui-card {
         display: none !important;
     }
 }
+
+/* ============================================================
+   图库（showImage.html）
+   ============================================================ */
+.gallery-category {
+    margin-bottom: 28px;
+}
+.gallery-category:last-child {
+    margin-bottom: 0;
+}
+
+.gallery-category-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 14px;
+    padding: 6px 10px 6px 8px;
+    border-radius: 10px;
+    cursor: pointer;
+    user-select: none;
+    transition: background-color .18s ease;
+    outline: none;
+}
+.gallery-category-head:hover {
+    background: var(--surface-muted);
+}
+.gallery-category-head:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+.gallery-category-arrow {
+    flex: 0 0 auto;
+    color: var(--text-light);
+    transition: transform .2s ease;
+}
+.gallery-category.is-collapsed .gallery-category-arrow {
+    transform: rotate(-90deg);
+}
+
+.gallery-category-title {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--text-color);
+    word-break: break-word;
+}
+
+.gallery-category-count {
+    font-size: 12px;
+    line-height: 1;
+    color: var(--text-light);
+    background: var(--surface-muted);
+    border-radius: 999px;
+    padding: 4px 8px;
+    border: 1px solid var(--border-color);
+}
+
+.gallery-category-lock {
+    display: inline-flex;
+    align-items: center;
+    color: var(--warning);
+    margin-left: auto;
+}
+
+.gallery-category-relock {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    margin-left: auto;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-light);
+    cursor: pointer;
+    transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+}
+.gallery-category-relock:hover {
+    color: var(--warning);
+    border-color: var(--warning);
+    background: var(--warning-bg);
+}
+
+.gallery-category-desc {
+    margin: -6px 0 14px 10px;
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.5;
+}
+.gallery-category.is-collapsed .gallery-category-desc {
+    display: none;
+}
+
+.gallery-category.is-collapsed .gallery-grid {
+    display: none;
+}
+
+.gallery-category .gallery-grid {
+    margin-bottom: 0;
+}
+
+.gallery-card {
+    position: relative;
+    overflow: hidden;
+    cursor: zoom-in;
+}
+.gallery-card:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 3px;
+}
+
+.gallery-thumb-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    background: var(--surface-muted);
+    overflow: hidden;
+    flex: 0 0 auto;
+}
+.gallery-thumb {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .45s ease, filter .3s ease;
+}
+.gallery-card:hover .gallery-thumb {
+    transform: scale(1.04);
+}
+
+.gallery-thumb-wrap.is-error::after {
+    content: "图片加载失败";
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    color: var(--text-light);
+}
+
+/* 锁定图片 */
+.gallery-lock-overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    font-size: 12px;
+    color: #fff;
+    background: rgba(15, 23, 42, .38);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    pointer-events: none;
+}
+.gallery-card.is-locked .gallery-lock-overlay {
+    display: flex;
+}
+.gallery-card.is-locked .gallery-thumb {
+    filter: blur(14px) saturate(.85);
+    transform: scale(1.12);
+}
+.gallery-card.is-locked:hover .gallery-thumb {
+    transform: scale(1.16);
+}
+.gallery-card.is-locked .gallery-desc,
+.gallery-card.is-locked .gallery-tags {
+    display: none;
+}
+
+.gallery-card-relock {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    padding: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--text-light);
+    cursor: pointer;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, .18);
+    transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+}
+.gallery-card-relock:hover {
+    color: var(--warning);
+    border-color: var(--warning);
+    background: var(--warning-bg);
+}
+
+.gallery-card .layui-card-body {
+    padding: 14px 16px 16px;
+}
+
+.gallery-title {
+    margin: 0 0 4px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.45;
+    color: var(--text-color);
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 1;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.gallery-desc {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.55;
+    color: var(--text-light);
+    white-space: pre-line;
+    word-break: break-word;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+.gallery-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 8px;
+}
+.gallery-tag {
+    font-size: 11px;
+    line-height: 1.4;
+    color: var(--primary-blue);
+    background: rgba(59, 130, 246, .12);
+    border-radius: 999px;
+    padding: 2px 7px;
+}
+
+/* 空分类占位 */
+.gallery-empty {
+    grid-column: 1 / -1;
+    padding: 18px;
+    text-align: center;
+    font-size: 13px;
+    color: var(--text-light);
+    border: 1px dashed var(--border-color);
+    border-radius: 12px;
+}
+
+/* 密码弹窗 */
+.gallery-pwd {
+    padding: 4px 2px 0;
+}
+.gallery-pwd-tip {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--text-light);
+}
+.gallery-pwd-input {
+    width: 100%;
+    height: 36px;
+    line-height: 36px;
+    padding: 0 10px;
+    font-size: 14px;
+}
+.gallery-pwd-error {
+    height: 18px;
+    line-height: 18px;
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--error);
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+.gallery-pwd-error.show {
+    opacity: 1;
+}
+.gallery-pwd-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 8px;
+}
+.gallery-pwd-actions .layui-btn {
+    margin: 0;
+}

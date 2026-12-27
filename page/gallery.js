@@ -1,33 +1,18 @@
 /**
- * wmp666 图库：自动读取 gallery/ 下“同名 JSON + 图片”，按文件夹分类显示。
- * 依赖 GitHub 公开仓库 API 获取文件列表；JSON/图片走站点同源资源。
+ * 读取 window.GALLERY_DATA 渲染图库：
+ * - 分类可折叠
+ * - 图片 / 分类支持密码拦截，解锁后可再次锁定
+ * - 空分类也会显示
  */
 (function () {
     'use strict';
 
-    var CONFIG = {
-        owner: 'wmp666',
-        // 'auto' 时按 repoCandidates 逐个尝试；也可直接写死仓库名
-        repo: 'auto',
-        repoCandidates: ['wmp666.github.io', 'wmp666.pages.dev', 'wmp666'],
-        branch: '',            // 留空自动取默认分支
-        root: 'gallery',       // 仓库根目录下的图库目录
-        basePath: '../',       // 从 page/showImage.html 到站点根
-        rootEl: 'gallery-root',
-        statusEl: 'gallery-status-text',
-        mediaExts: ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.avif', '.bmp', '.svg'],
-        skipJsonNames: ['manifest.json']
-    };
+    var ROOT_ID = 'gallery-root';
+    var UNLOCK_KEY = 'wmp666-gallery-unlocked';
 
-    var MEDIA_RE = /\.(jpe?g|png|webp|gif|avif|bmp|svg)$/i;
-    var renderedItems = [];
-    var fileMap = new Map();
-    var rootDir = '';
-    var rootPrefix = '';
-
-    /* ------------------------------------------------------------------ */
-    /* 小工具                                                              */
-    /* ------------------------------------------------------------------ */
+    var items = [];
+    var categories = {};
+    var unlockedMap = null;
 
     function byId(id) {
         return document.getElementById(id) || null;
@@ -41,35 +26,6 @@
         return null;
     }
 
-    function basename(path) {
-        var i = String(path).lastIndexOf('/');
-        return i === -1 ? path : path.slice(i + 1);
-    }
-
-    function trimSlashes(str) {
-        return String(str || '').replace(/^\/+|\/+$/g, '');
-    }
-
-    function normalizePath(path) {
-        var parts = String(path).split('/');
-        var out = [];
-        parts.forEach(function (seg) {
-            if (!seg || seg === '.') return;
-            if (seg === '..') {
-                if (out.length) out.pop();
-            } else {
-                out.push(seg);
-            }
-        });
-        return out.join('/');
-    }
-
-    function encodePath(path) {
-        return String(path).split('/').map(function (seg) {
-            return encodeURIComponent(seg);
-        }).join('/');
-    }
-
     function escapeHtml(str) {
         return String(str == null ? '' : str)
             .replace(/&/g, '&amp;')
@@ -79,405 +35,315 @@
             .replace(/'/g, '&#39;');
     }
 
-    function escapeAttr(str) {
-        return escapeHtml(str);
+    function encodePath(p) {
+        return String(p).split('/').map(encodeURIComponent).join('/');
     }
 
-    /* ------------------------------------------------------------------ */
-    /* 请求与仓库信息                                                        */
-    /* ------------------------------------------------------------------ */
-
-    function requestJson(url) {
-        return fetch(url, {
-            headers: { 'Accept': 'application/vnd.github+json' }
-        }).then(function (res) {
-            if (!res.ok) {
-                var err = new Error('GitHub API 请求失败（HTTP ' + res.status + '）');
-                err.status = res.status;
-                if (res.status === 403) {
-                    var remaining = res.headers.get('x-ratelimit-remaining');
-                    if (remaining === '0') {
-                        err.message = 'GitHub API 匿名请求次数已用完，请稍后再试';
-                    }
-                }
-                throw err;
-            }
-            return res.json();
-        });
+    function imgUrl(file) {
+        return '../' + encodePath(file);
     }
 
-    function getRepoInfo() {
-        var cacheKey = 'wmp666-gallery-info-v1';
+    function arrowSvg() {
+        return '<svg class="gallery-category-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"></path></svg>';
+    }
+
+    function lockSvg(size) {
+        var s = size || 18;
+        return '<svg viewBox="0 0 24 24" width="' + s + '" height="' + s + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>';
+    }
+
+    function getUnlockedMap() {
+        if (unlockedMap) return unlockedMap;
+        var obj = {};
         try {
-            var cached = JSON.parse(sessionStorage.getItem(cacheKey) || 'null');
-            if (cached && cached.owner === CONFIG.owner && cached.repo && cached.branch) {
-                return Promise.resolve(cached);
+            var arr = JSON.parse(sessionStorage.getItem(UNLOCK_KEY) || '[]');
+            if (Array.isArray(arr)) {
+                arr.forEach(function (id) { obj[id] = true; });
             }
         } catch (e) {}
-
-        var candidates = (CONFIG.repo && CONFIG.repo !== 'auto')
-            ? [CONFIG.repo]
-            : (CONFIG.repoCandidates || []);
-
-        if (!candidates.length) {
-            return Promise.reject(new Error('未配置 GitHub 仓库名'));
-        }
-
-        return tryCandidates(candidates, 0).then(function (info) {
-            try {
-                sessionStorage.setItem(cacheKey, JSON.stringify(info));
-            } catch (e) {}
-            return info;
-        });
+        unlockedMap = obj;
+        return unlockedMap;
     }
 
-    function tryCandidates(candidates, index) {
-        if (index >= candidates.length) {
-            return Promise.reject(new Error(
-                '无法访问 GitHub 仓库（候选：' + candidates.join(', ') +
-                '）。请检查 gallery.js 中的 repo 配置，并确认仓库是公开仓库。'
-            ));
-        }
-
-        var repo = candidates[index];
-        var url = 'https://api.github.com/repos/'
-            + encodeURIComponent(CONFIG.owner) + '/'
-            + encodeURIComponent(repo);
-
-        return requestJson(url).then(function (data) {
-            return {
-                owner: CONFIG.owner,
-                repo: repo,
-                branch: CONFIG.branch || data.default_branch || 'main'
-            };
-        }, function (err) {
-            if (err && err.status === 403) return Promise.reject(err);
-            return tryCandidates(candidates, index + 1);
-        });
+    function isUnlocked(id) {
+        return !!getUnlockedMap()[id];
     }
 
-    function fetchTree(info) {
-        var branchPath = String(info.branch).split('/').map(encodeURIComponent).join('/');
-        var url = 'https://api.github.com/repos/'
-            + encodeURIComponent(info.owner) + '/'
-            + encodeURIComponent(info.repo)
-            + '/git/trees/' + branchPath + '?recursive=1';
-
-        return requestJson(url).then(function (data) {
-            if (data && data.truncated) {
-                throw new Error('仓库文件列表过大，GitHub 返回的目录树被截断；请把图库放到独立仓库或减少文件数量');
-            }
-            return (data && data.tree) || [];
-        }, function (err) {
-            if (err && err.status === 404) {
-                throw new Error('未找到仓库分支：' + info.branch + '（请检查 gallery.js 中的 branch 配置或仓库名）');
-            }
-            throw err;
-        });
+    function markUnlocked(id) {
+        var map = getUnlockedMap();
+        if (map[id]) return;
+        map[id] = true;
+        try {
+            sessionStorage.setItem(UNLOCK_KEY, JSON.stringify(Object.keys(map)));
+        } catch (e) {}
     }
 
-    function rawUrl(info, path) {
-        return 'https://raw.githubusercontent.com/'
-            + info.owner + '/' + info.repo + '/'
-            + encodeURIComponent(info.branch) + '/'
-            + encodePath(path);
+    function unmarkUnlocked(id) {
+        var map = getUnlockedMap();
+        if (!map[id]) return;
+        delete map[id];
+        try {
+            sessionStorage.setItem(UNLOCK_KEY, JSON.stringify(Object.keys(map)));
+        } catch (e) {}
     }
 
-    /* ------------------------------------------------------------------ */
-    /* 目录配对与加载                                                       */
-    /* ------------------------------------------------------------------ */
-
-    function getRelativeDir(dir) {
-        if (!rootPrefix) return dir;
-        if (dir === rootDir) return '';
-        if (dir.indexOf(rootPrefix) === 0) return dir.slice(rootPrefix.length);
-        return '';
-    }
-
-    function resolveMediaPath(jsonDir, fileField) {
-        var candidate;
-        if (fileField.charAt(0) === '/') {
-            candidate = normalizePath(fileField.slice(1));
-        } else {
-            candidate = normalizePath((jsonDir ? jsonDir + '/' : '') + fileField);
-        }
-        if (!candidate) return null;
-        var found = fileMap.get(candidate.toLowerCase());
-        if (!found || !MEDIA_RE.test(found)) return null;
-        return found;
-    }
-
-    function loadItem(entry, info) {
-        var jsonPath = entry.path;
-        var dir = jsonPath.indexOf('/') === -1 ? '' : jsonPath.slice(0, jsonPath.lastIndexOf('/'));
-        var baseNoExt = jsonPath.replace(/\.json$/i, '');
-        var fileName = basename(baseNoExt);
-
-        var jsonUrl = location.protocol === 'file:'
-            ? rawUrl(info, jsonPath)
-            : CONFIG.basePath + encodePath(jsonPath);
-
-        return fetch(jsonUrl, { cache: 'no-cache' }).then(function (res) {
-            if (!res.ok) throw new Error('HTTP ' + res.status);
-            return res.json();
-        }).then(function (meta) {
-            if (!meta || typeof meta !== 'object' || Array.isArray(meta)) return null;
-            if (meta.hidden === true) return null;
-
-            var mediaPath = null;
-            if (typeof meta.file === 'string' && meta.file.trim()) {
-                mediaPath = resolveMediaPath(dir, meta.file.trim());
-            }
-            if (!mediaPath) {
-                for (var i = 0; i < CONFIG.mediaExts.length; i++) {
-                    var found = fileMap.get((baseNoExt + CONFIG.mediaExts[i]).toLowerCase());
-                    if (found) {
-                        mediaPath = found;
-                        break;
-                    }
-                }
-            }
-            if (!mediaPath) return null;
-
-            var title = typeof meta.title === 'string' && meta.title.trim()
-                ? meta.title.trim()
-                : fileName;
-
-            var desc = '';
-            if (typeof meta.description === 'string') {
-                desc = meta.description;
-            } else if (typeof meta.desc === 'string') {
-                desc = meta.desc;
-            }
-
-            var tags = [];
-            if (Array.isArray(meta.tags)) {
-                tags = meta.tags.filter(function (t) {
-                    return typeof t === 'string' && t.trim();
-                }).map(function (t) {
-                    return t.trim();
-                });
-            } else if (typeof meta.tags === 'string' && meta.tags.trim()) {
-                tags = meta.tags.split(/[,，]/).map(function (t) {
-                    return t.trim();
-                }).filter(Boolean);
-            }
-
-            var order = null;
-            if (meta.order !== undefined && meta.order !== null && meta.order !== '') {
-                var n = Number(meta.order);
-                if (isFinite(n)) order = n;
-            }
-
-            var relDir = getRelativeDir(dir);
-
-            return {
-                jsonPath: jsonPath,
-                mediaPath: mediaPath,
-                mediaUrl: CONFIG.basePath + encodePath(mediaPath),
-                title: title,
-                desc: desc,
-                tags: tags,
-                order: order,
-                fileName: fileName,
-                category: relDir || '未分类'
-            };
-        });
-    }
-
-    function mapLimit(items, limit, fn) {
+    function askPassword(title, password) {
         return new Promise(function (resolve) {
-            var results = new Array(items.length);
-            var index = 0;
-            var active = 0;
-            var finished = 0;
+            var expected = String(password == null ? '' : password).trim();
 
-            if (!items.length) {
-                resolve(results);
+            function fallback() {
+                var val = window.prompt(title || '请输入密码');
+                if (val == null) {
+                    resolve(false);
+                    return;
+                }
+                resolve(String(val).trim() === expected);
+            }
+
+            if (!window.layui || typeof window.layui.use !== 'function') {
+                fallback();
                 return;
             }
 
-            function launch() {
-                while (active < limit && index < items.length) {
-                    var i = index++;
-                    active++;
-                    (function (idx) {
-                        Promise.resolve()
-                            .then(function () { return fn(items[idx], idx); })
-                            .then(function (res) {
-                                results[idx] = res;
-                            }, function (err) {
-                                results[idx] = null;
-                                console.warn('[gallery] 读取失败：' + items[idx].path, err);
-                            })
-                            .then(function () {
-                                active--;
-                                finished++;
-                                if (finished === items.length) {
-                                    resolve(results);
-                                } else {
-                                    launch();
-                                }
-                            });
-                    })(i);
-                }
-            }
-
-            launch();
-        });
-    }
-
-    function loadGallery() {
-        var root = byId(CONFIG.rootEl);
-        if (!root) return Promise.resolve();
-
-        setStatus('正在获取仓库目录...');
-
-        return getRepoInfo().then(function (info) {
-            return fetchTree(info).then(function (tree) {
-                rootDir = trimSlashes(CONFIG.root);
-                rootPrefix = rootDir ? rootDir + '/' : '';
-
-                var hasRoot = !rootDir || tree.some(function (entry) {
-                    return entry.type === 'tree' && entry.path === rootDir;
-                });
-
-                if (!hasRoot) {
-                    throw new Error('未找到图库目录：' + rootDir + '/（请检查 gallery.js 中的 root 配置）');
-                }
-
-                var files = tree.filter(function (entry) {
-                    return entry.type === 'blob'
-                        && (!rootPrefix || entry.path.indexOf(rootPrefix) === 0);
-                });
-
-                fileMap = new Map();
-                files.forEach(function (entry) {
-                    fileMap.set(entry.path.toLowerCase(), entry.path);
-                });
-
-                var jsonEntries = files.filter(function (entry) {
-                    if (!/\.json$/i.test(entry.path)) return false;
-                    var name = basename(entry.path).toLowerCase();
-                    return CONFIG.skipJsonNames.indexOf(name) === -1;
-                });
-
-                if (!jsonEntries.length) {
-                    showStatus('暂无图片，敬请期待...');
+            window.layui.use(['layer'], function () {
+                var layer = window.layui.layer;
+                if (!layer) {
+                    fallback();
                     return;
                 }
 
-                setStatus('正在读取图片信息...');
+                var confirmed = false;
+                var html = [
+                    '<div class="gallery-pwd">',
+                    '  <p class="gallery-pwd-tip">请输入访问密码</p>',
+                    '  <input type="password" class="layui-input gallery-pwd-input" placeholder="密码" autocomplete="off">',
+                    '  <p class="gallery-pwd-error">密码错误，请重试</p>',
+                    '  <div class="gallery-pwd-actions">',
+                    '    <button type="button" class="layui-btn layui-btn-primary layui-btn-sm" data-action="cancel">取消</button>',
+                    '    <button type="button" class="layui-btn layui-btn-normal layui-btn-sm" data-action="ok">确定</button>',
+                    '  </div>',
+                    '</div>'
+                ].join('');
 
-                return mapLimit(jsonEntries, 4, function (entry) {
-                    return loadItem(entry, info);
-                }).then(function (results) {
-                    var items = results.filter(Boolean);
-                    if (!items.length) {
-                        showStatus('图库中没有可显示的图片：请检查 JSON 是否与同名图片配对，或 JSON 中的 file 是否正确。', true);
-                        return;
+                var layerIndex = layer.open({
+                    type: 1,
+                    title: title || '访问验证',
+                    area: ['300px', 'auto'],
+                    shadeClose: true,
+                    content: html,
+                    success: function (layero) {
+                        var inputEl = layero.find('.gallery-pwd-input')[0];
+                        var errorEl = layero.find('.gallery-pwd-error')[0];
+                        var okBtn = layero.find('[data-action="ok"]')[0];
+                        var cancelBtn = layero.find('[data-action="cancel"]')[0];
+
+                        function tryOk() {
+                            var val = inputEl ? String(inputEl.value || '').trim() : '';
+                            if (val === expected) {
+                                confirmed = true;
+                                resolve(true);
+                                layer.close(layerIndex);
+                            } else {
+                                if (errorEl) errorEl.classList.add('show');
+                                if (inputEl) {
+                                    inputEl.value = '';
+                                    inputEl.focus();
+                                }
+                            }
+                        }
+
+                        if (okBtn) okBtn.addEventListener('click', tryOk);
+                        if (cancelBtn) {
+                            cancelBtn.addEventListener('click', function () {
+                                if (!confirmed) resolve(false);
+                                layer.close(layerIndex);
+                            });
+                        }
+                        if (inputEl) {
+                            inputEl.addEventListener('keydown', function (e) {
+                                if (e.key === 'Enter' || e.keyCode === 13) {
+                                    e.preventDefault();
+                                    tryOk();
+                                }
+                            });
+                            setTimeout(function () { inputEl.focus(); }, 50);
+                        }
+                    },
+                    end: function () {
+                        if (!confirmed) resolve(false);
                     }
-                    render(items);
                 });
             });
-        }).catch(function (err) {
-            console.warn('[gallery]', err);
-            showStatus('加载图库失败：' + (err && err.message ? err.message : err), true);
         });
     }
 
-    /* ------------------------------------------------------------------ */
-    /* 渲染                                                                */
-    /* ------------------------------------------------------------------ */
+    function getCategoryMeta(name) {
+        return (categories && categories[name]) || {};
+    }
 
-    function groupItems(items) {
+    function compareCategory(a, b) {
+        var ma = getCategoryMeta(a);
+        var mb = getCategoryMeta(b);
+        var oa = (ma.order != null && ma.order !== '') ? Number(ma.order) : null;
+        var ob = (mb.order != null && mb.order !== '') ? Number(mb.order) : null;
+        var va = oa != null && isFinite(oa);
+        var vb = ob != null && isFinite(ob);
+        if (va && vb && oa !== ob) return oa - ob;
+        if (va && !vb) return -1;
+        if (!va && vb) return 1;
+        var aEmpty = a === '未分类';
+        var bEmpty = b === '未分类';
+        if (aEmpty && !bEmpty) return 1;
+        if (!aEmpty && bEmpty) return -1;
+        return String(a).localeCompare(String(b), 'zh-CN');
+    }
+
+    function groupItems(list) {
         var map = {};
-        items.forEach(function (item) {
+        list.forEach(function (item) {
             var key = item.category || '未分类';
             if (!map[key]) map[key] = [];
             map[key].push(item);
         });
 
-        var names = Object.keys(map).sort(function (a, b) {
-            var aEmpty = a === '未分类';
-            var bEmpty = b === '未分类';
-            if (aEmpty && !bEmpty) return 1;
-            if (!aEmpty && bEmpty) return -1;
-            return a.localeCompare(b, 'zh-CN');
+        Object.keys(categories || {}).forEach(function (key) {
+            var meta = categories[key];
+            if (meta && meta.hidden === true) return;
+            if (!map[key]) map[key] = [];
         });
+
+        var names = Object.keys(map).sort(compareCategory);
 
         return names.map(function (name) {
             var arr = map[name].slice().sort(function (a, b) {
-                if (a.order !== null && b.order !== null && a.order !== b.order) {
-                    return a.order - b.order;
-                }
-                if (a.order !== null && b.order === null) return -1;
-                if (a.order === null && b.order !== null) return 1;
-                return a.fileName.localeCompare(b.fileName, 'zh-CN');
+                if (a.order != null && b.order != null && a.order !== b.order) return a.order - b.order;
+                if (a.order != null && b.order == null) return -1;
+                if (a.order == null && b.order != null) return 1;
+                return String(a.name || a.title).localeCompare(String(b.name || b.title), 'zh-CN');
             });
             return { name: name, items: arr };
         });
     }
 
-    function render(items) {
-        var root = byId(CONFIG.rootEl);
+    function render(data) {
+        var root = byId(ROOT_ID);
         if (!root) return;
 
-        renderedItems = [];
-        var groups = groupItems(items);
-        var html = '';
+        items = [];
+        categories = (data && data.categories) || {};
+        unlockedMap = null;
+
+        var list = (data && Array.isArray(data.items)) ? data.items : [];
+        var groups = groupItems(list);
+
+        if (!groups.length) {
+            showEmpty('暂无图片，敬请期待...');
+            return;
+        }
+
+        var frag = document.createDocumentFragment();
 
         groups.forEach(function (group) {
-            html += '<section class="gallery-category">';
-            html += '<div class="gallery-category-head">';
-            html += '<h3 class="gallery-category-title">' + escapeHtml(group.name) + '</h3>';
-            html += '<span class="gallery-category-count">' + group.items.length + '</span>';
-            html += '</div>';
-            html += '<div class="site-grid gallery-grid">';
+            var catMeta = getCategoryMeta(group.name);
+            var catPassword = catMeta.password || '';
+            var catLocked = !!catPassword && !isUnlocked('category:' + group.name);
+            var collapsed = catLocked || catMeta.collapsed === true;
+
+            var section = document.createElement('section');
+            section.className = 'gallery-category'
+                + (catLocked ? ' is-locked' : '')
+                + (collapsed ? ' is-collapsed' : '');
+            section.setAttribute('data-category', group.name);
+            section.setAttribute('data-locked', catLocked ? 'true' : 'false');
+            section.setAttribute('data-collapsed', collapsed ? 'true' : 'false');
+
+            var head = document.createElement('div');
+            head.className = 'gallery-category-head';
+            head.setAttribute('role', 'button');
+            head.setAttribute('tabindex', '0');
+            head.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+
+            var headHtml = '';
+            headHtml += arrowSvg();
+            headHtml += '<h3 class="gallery-category-title">' + escapeHtml(catMeta.title || group.name) + '</h3>';
+            headHtml += '<span class="gallery-category-count">' + group.items.length + '</span>';
+            if (catLocked) {
+                headHtml += '<span class="gallery-category-lock" title="需要密码">' + lockSvg(14) + '</span>';
+            } else if (catPassword) {
+                headHtml += '<button type="button" class="gallery-category-relock" title="重新锁定" aria-label="重新锁定">' + lockSvg(14) + '</button>';
+            }
+            head.innerHTML = headHtml;
+            section.appendChild(head);
+
+            if (catMeta.description) {
+                var descEl = document.createElement('p');
+                descEl.className = 'gallery-category-desc';
+                descEl.textContent = catMeta.description;
+                section.appendChild(descEl);
+            }
+
+            var grid = document.createElement('div');
+            grid.className = 'site-grid gallery-grid';
+
+            if (!group.items.length) {
+                var emptyEl = document.createElement('div');
+                emptyEl.className = 'gallery-empty';
+                emptyEl.textContent = '暂无图片';
+                grid.appendChild(emptyEl);
+            }
 
             group.items.forEach(function (item) {
-                item.index = renderedItems.length;
-                renderedItems.push(item);
+                item._index = items.length;
+                items.push(item);
 
-                var title = item.title;
-                var desc = item.desc;
-                var tagsHtml = '';
+                var locked = !!item.password && !isUnlocked('file:' + item.file);
+                var unlockedWithPwd = !!item.password && !locked;
 
-                if (item.tags && item.tags.length) {
-                    tagsHtml = '<div class="gallery-tags">' + item.tags.map(function (tag) {
-                        return '<span class="gallery-tag">' + escapeHtml(tag) + '</span>';
-                    }).join('') + '</div>';
-                }
+                var card = document.createElement('div');
+                card.className = 'layui-card site-card gallery-card' + (locked ? ' is-locked' : '');
+                card.setAttribute('data-index', item._index);
+                card.setAttribute('role', 'button');
+                card.setAttribute('tabindex', '0');
+                card.setAttribute('aria-label', '查看大图：' + (item.title || item.name || ''));
+                if (locked) card.setAttribute('data-locked', 'true');
 
-                html += '<div class="layui-card site-card gallery-card" data-index="' + item.index + '" role="button" tabindex="0" aria-label="查看大图：' + escapeAttr(title) + '">';
+                var url = imgUrl(item.file);
+                var title = item.title || item.name || '';
+                var desc = item.desc || '';
+                var tags = Array.isArray(item.tags) ? item.tags : [];
+
+                var html = '';
                 html += '<div class="gallery-thumb-wrap">';
-                html += '<img class="gallery-thumb" src="' + escapeAttr(item.mediaUrl) + '" alt="' + escapeAttr(title) + '" loading="lazy" decoding="async">';
+                html += '<img class="gallery-thumb" src="' + escapeHtml(url) + '" alt="' + escapeHtml(title) + '" loading="lazy" decoding="async">';
+                html += '<div class="gallery-lock-overlay">' + lockSvg(22) + '<span>需要密码</span></div>';
+                if (unlockedWithPwd) {
+                    html += '<button type="button" class="gallery-card-relock" title="重新锁定" aria-label="重新锁定">' + lockSvg(14) + '</button>';
+                }
                 html += '</div>';
                 html += '<div class="layui-card-body">';
                 html += '<h4 class="gallery-title">' + escapeHtml(title) + '</h4>';
-                if (desc) {
-                    html += '<p class="gallery-desc">' + escapeHtml(desc) + '</p>';
+                if (desc) html += '<p class="gallery-desc">' + escapeHtml(desc) + '</p>';
+                if (tags.length) {
+                    html += '<div class="gallery-tags">' + tags.map(function (t) {
+                        return '<span class="gallery-tag">' + escapeHtml(t) + '</span>';
+                    }).join('') + '</div>';
                 }
-                html += tagsHtml;
                 html += '</div>';
-                html += '</div>';
+                card.innerHTML = html;
+                grid.appendChild(card);
             });
 
-            html += '</div></section>';
+            section.appendChild(grid);
+            frag.appendChild(section);
         });
 
-        root.innerHTML = html;
+        root.innerHTML = '';
+        root.appendChild(frag);
     }
 
-    function setStatus(text) {
-        var el = byId(CONFIG.statusEl);
-        if (el) el.textContent = text;
-    }
-
-    function showStatus(text, isError) {
-        var root = byId(CONFIG.rootEl);
+    function showEmpty(text) {
+        var root = byId(ROOT_ID);
         if (!root) return;
-
         root.innerHTML = '<div class="site-grid"><div class="site-cell-full">'
             + '<div class="layui-card site-card">'
             + '<div class="layui-card-body" style="text-align:center;padding:48px 20px;">'
@@ -486,83 +352,221 @@
             + '</div></div></div></div>';
     }
 
-    /* ------------------------------------------------------------------ */
-    /* 预览                                                                */
-    /* ------------------------------------------------------------------ */
+    function handleCategoryHead(head) {
+        var section = closest(head, '.gallery-category');
+        if (!section) return;
 
-    function openPreviewByIndex(index) {
-        var item = renderedItems[Number(index)];
+        var cat = section.getAttribute('data-category');
+        var meta = getCategoryMeta(cat);
+        var locked = section.getAttribute('data-locked') === 'true';
+
+        if (locked && meta.password) {
+            askPassword('分类访问验证', meta.password).then(function (ok) {
+                if (!ok) return;
+
+                markUnlocked('category:' + cat);
+
+                section.classList.remove('is-locked', 'is-collapsed');
+                section.setAttribute('data-locked', 'false');
+                section.setAttribute('data-collapsed', 'false');
+                head.setAttribute('aria-expanded', 'true');
+
+                var lockEl = head.querySelector('.gallery-category-lock');
+                if (lockEl && lockEl.parentNode) lockEl.parentNode.removeChild(lockEl);
+
+                if (!head.querySelector('.gallery-category-relock')) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'gallery-category-relock';
+                    btn.title = '重新锁定';
+                    btn.setAttribute('aria-label', '重新锁定');
+                    btn.innerHTML = lockSvg(14);
+                    head.appendChild(btn);
+                }
+            });
+            return;
+        }
+
+        var collapsed = section.getAttribute('data-collapsed') === 'true';
+        var next = !collapsed;
+        section.classList.toggle('is-collapsed', next);
+        section.setAttribute('data-collapsed', next ? 'true' : 'false');
+        head.setAttribute('aria-expanded', next ? 'false' : 'true');
+    }
+
+    function handleCardClick(card) {
+        var index = Number(card.getAttribute('data-index'));
+        var item = items[index];
         if (!item) return;
+
+        var locked = !!item.password && !isUnlocked('file:' + item.file);
+        if (locked) {
+            askPassword('图片访问验证', item.password).then(function (ok) {
+                if (!ok) return;
+
+                markUnlocked('file:' + item.file);
+                card.classList.remove('is-locked');
+                card.removeAttribute('data-locked');
+
+                var wrap = card.querySelector('.gallery-thumb-wrap');
+                if (wrap && !wrap.querySelector('.gallery-card-relock')) {
+                    var btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'gallery-card-relock';
+                    btn.title = '重新锁定';
+                    btn.setAttribute('aria-label', '重新锁定');
+                    btn.innerHTML = lockSvg(14);
+                    wrap.appendChild(btn);
+                }
+
+                openPreview(index);
+            });
+            return;
+        }
+        openPreview(index);
+    }
+
+    function handleRelockCategory(btn) {
+        var section = closest(btn, '.gallery-category');
+        if (!section) return;
+        var cat = section.getAttribute('data-category');
+        var head = section.querySelector('.gallery-category-head');
+        if (!head) return;
+
+        unmarkUnlocked('category:' + cat);
+
+        section.classList.add('is-locked', 'is-collapsed');
+        section.setAttribute('data-locked', 'true');
+        section.setAttribute('data-collapsed', 'true');
+        head.setAttribute('aria-expanded', 'false');
+
+        if (btn.parentNode) btn.parentNode.removeChild(btn);
+
+        if (!head.querySelector('.gallery-category-lock')) {
+            var lock = document.createElement('span');
+            lock.className = 'gallery-category-lock';
+            lock.title = '需要密码';
+            lock.innerHTML = lockSvg(14);
+            head.appendChild(lock);
+        }
+    }
+
+    function handleRelockImage(btn) {
+        var card = closest(btn, '.gallery-card');
+        if (!card) return;
+        var index = Number(card.getAttribute('data-index'));
+        var item = items[index];
+        if (!item) return;
+
+        unmarkUnlocked('file:' + item.file);
+
+        card.classList.add('is-locked');
+        card.setAttribute('data-locked', 'true');
+
+        if (btn.parentNode) btn.parentNode.removeChild(btn);
+    }
+
+    function openPreview(index) {
+        var item = items[index];
+        if (!item) return;
+
+        var url = imgUrl(item.file);
+        var title = item.title || item.name || '';
 
         if (window.layui && typeof window.layui.use === 'function') {
             window.layui.use(['layer'], function () {
                 var layer = window.layui.layer;
                 if (!layer) {
-                    window.open(item.mediaUrl, '_blank', 'noopener');
+                    window.open(url, '_blank', 'noopener');
                     return;
                 }
-
                 if (typeof layer.photos === 'function') {
                     layer.photos({
                         photos: {
-                            title: escapeHtml(item.title),
-                            data: [{
-                                src: item.mediaUrl,
-                                thumb: item.mediaUrl,
-                                alt: escapeAttr(item.title)
-                            }]
+                            title: escapeHtml(title),
+                            data: [{ src: url, thumb: url, alt: escapeHtml(title) }]
                         },
                         shadeClose: true,
                         anim: 5
                     });
                     return;
                 }
-
                 layer.open({
                     type: 1,
-                    title: escapeHtml(item.title),
+                    title: escapeHtml(title),
                     shadeClose: true,
                     area: ['auto', 'auto'],
-                    content: '<div style="padding:8px;"><img src="' + escapeAttr(item.mediaUrl) + '" alt="' + escapeAttr(item.title) + '" style="display:block;max-width:86vw;max-height:80vh;"></div>'
+                    content: '<div style="padding:8px;"><img src="' + escapeHtml(url)
+                        + '" alt="' + escapeHtml(title)
+                        + '" style="display:block;max-width:86vw;max-height:80vh;"></div>'
                 });
             });
         } else {
-            window.open(item.mediaUrl, '_blank', 'noopener');
+            window.open(url, '_blank', 'noopener');
         }
     }
 
-    /* ------------------------------------------------------------------ */
-    /* 启动                                                                */
-    /* ------------------------------------------------------------------ */
-
     function init() {
-        var root = byId(CONFIG.rootEl);
+        var root = byId(ROOT_ID);
         if (!root) return;
 
-        root.addEventListener('click', function (event) {
-            var card = closest(event.target, '.gallery-card');
-            if (!card) return;
-            openPreviewByIndex(card.getAttribute('data-index'));
+        root.addEventListener('click', function (e) {
+            var relockCat = closest(e.target, '.gallery-category-relock');
+            if (relockCat) {
+                e.preventDefault();
+                handleRelockCategory(relockCat);
+                return;
+            }
+
+            var relockImg = closest(e.target, '.gallery-card-relock');
+            if (relockImg) {
+                e.preventDefault();
+                handleRelockImage(relockImg);
+                return;
+            }
+
+            var head = closest(e.target, '.gallery-category-head');
+            if (head) {
+                handleCategoryHead(head);
+                return;
+            }
+
+            var card = closest(e.target, '.gallery-card');
+            if (card) handleCardClick(card);
         });
 
-        root.addEventListener('keydown', function (event) {
-            if (event.key !== 'Enter' && event.key !== ' ') return;
-            var card = closest(event.target, '.gallery-card');
-            if (!card) return;
-            event.preventDefault();
-            openPreviewByIndex(card.getAttribute('data-index'));
+        root.addEventListener('keydown', function (e) {
+            if (e.key !== 'Enter' && e.key !== ' ') return;
+            if (closest(e.target, 'button')) return;
+
+            var head = closest(e.target, '.gallery-category-head');
+            if (head) {
+                e.preventDefault();
+                handleCategoryHead(head);
+                return;
+            }
+
+            var card = closest(e.target, '.gallery-card');
+            if (card) {
+                e.preventDefault();
+                handleCardClick(card);
+            }
         });
 
-        // 图片加载失败时显示占位
-        root.addEventListener('error', function (event) {
-            var target = event.target;
-            if (!target || !target.classList || !target.classList.contains('gallery-thumb')) return;
-            var wrap = target.parentNode;
-            if (wrap && wrap.classList) wrap.classList.add('is-error');
-            target.style.display = 'none';
+        root.addEventListener('error', function (e) {
+            var t = e.target;
+            if (!t || !t.classList || !t.classList.contains('gallery-thumb')) return;
+            if (t.parentNode && t.parentNode.classList) t.parentNode.classList.add('is-error');
+            t.style.display = 'none';
         }, true);
 
-        loadGallery();
+        var data = window.GALLERY_DATA;
+        if (!data || !Array.isArray(data.items)) {
+            showEmpty('未找到图库索引。请先运行 node tools/build-gallery.mjs 生成 page/gallery-manifest.js');
+            return;
+        }
+
+        render(data);
     }
 
     if (document.readyState === 'loading') {
