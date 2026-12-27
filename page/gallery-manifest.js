@@ -1,36 +1,286 @@
-/* 自动生成，请勿手改。运行 node tools/build-gallery.mjs 更新 */
+/* 自动生成，请勿手改。运行 node tool/build-gallery.mjs 更新 */
 window.GALLERY_DATA = {
-  "generatedAt": "2026-12-27T04:42:31.449Z",
+  "generatedAt": "2026-12-27T05:21:57.292Z",
   "categories": {
-    "HAX": {
-      "title": "HAX",
+    "HY/HAX": {
+      "title": "2号人物",
       "description": "狗熊的各种照片",
       "password": "hax",
       "collapsed": true,
       "order": 2,
       "hidden": false
     },
-    "NJ": {
-      "title": "NJ",
+    "HY/NJ": {
+      "title": "1号人物",
       "description": "NJ的各种照片",
       "password": "nj",
       "collapsed": true,
       "order": 1,
       "hidden": false
     },
-    "原神": {
+    "游戏/原神": {
       "title": "原神",
       "description": "原神",
       "password": "",
       "collapsed": false,
       "order": 0,
       "hidden": false
+    },
+    "游戏/崩铁": {
+      "title": "崩铁",
+      "description": "崩铁",
+      "password": "",
+      "collapsed": true,
+      "order": 1,
+      "hidden": false
     }
   },
   "items": [
     {
-      "file": "gallery/HAX/DSC_2816.JPG",
-      "category": "HAX",
+      "file": "gallery/游戏/原神/BILI_1798285346317.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "BILI_1798285346317",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "BILI_1798285346317",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20260117_144942_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20260117_144942_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260117_144942_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20260505_093152_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20260505_093152_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260505_093152_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20260505_093434_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20260505_093434_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260505_093434_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20260620_000237_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20260620_000237_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260620_000237_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20260711_233339_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20260711_233339_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260711_233339_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20260815_175421_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20260815_175421_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260815_175421_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20260816_105736_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20260816_105736_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260816_105736_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20260816_183902_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20260816_183902_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260816_183902_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20260925_194400_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20260925_194400_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260925_194400_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20260926_113541_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20260926_113541_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260926_113541_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20261001_213301_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20261001_213301_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20261001_213301_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20261003_023337_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20261003_023337_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20261003_023337_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20261101_083440_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20261101_083440_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20261101_083440_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20261108_093448_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20261108_093448_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20261108_093448_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20261108_104859_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20261108_104859_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20261108_104859_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/原神/SVID_20261121_224251_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/原神",
+      "title": "SVID_20261121_224251_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20261121_224251_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/SVID_20260424_225137_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "SVID_20260424_225137_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260424_225137_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/SVID_20260425_200232_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "SVID_20260425_200232_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260425_200232_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/SVID_20260426_145128_1.mp4",
+      "type": "video",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "SVID_20260426_145128_1",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "SVID_20260426_145128_1",
+      "password": ""
+    },
+    {
+      "file": "gallery/HY/HAX/DSC_2816.JPG",
+      "type": "image",
+      "poster": null,
+      "category": "HY/HAX",
       "title": "DSC_2816",
       "desc": "",
       "tags": [],
@@ -39,8 +289,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/HAX/DSC_2824.JPG",
-      "category": "HAX",
+      "file": "gallery/HY/HAX/DSC_2824.JPG",
+      "type": "image",
+      "poster": null,
+      "category": "HY/HAX",
       "title": "DSC_2824",
       "desc": "",
       "tags": [],
@@ -49,8 +301,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/1765505697375.png",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/1765505697375.png",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "1765505697375",
       "desc": "",
       "tags": [],
@@ -59,8 +313,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/1765505830246.png",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/1765505830246.png",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "1765505830246",
       "desc": "",
       "tags": [],
@@ -69,8 +325,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/1765507018890.png",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/1765507018890.png",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "1765507018890",
       "desc": "",
       "tags": [],
@@ -79,8 +337,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/1772818026126.png",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/1772818026126.png",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "1772818026126",
       "desc": "",
       "tags": [],
@@ -89,8 +349,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/1772818358106.png",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/1772818358106.png",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "1772818358106",
       "desc": "",
       "tags": [],
@@ -99,8 +361,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/1772853859612.png",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/1772853859612.png",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "1772853859612",
       "desc": "",
       "tags": [],
@@ -109,8 +373,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/45.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/45.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "45",
       "desc": "",
       "tags": [],
@@ -119,8 +385,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/46.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/46.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "46",
       "desc": "",
       "tags": [],
@@ -129,8 +397,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/47.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/47.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "47",
       "desc": "",
       "tags": [],
@@ -139,8 +409,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/48.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/48.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "48",
       "desc": "",
       "tags": [],
@@ -149,8 +421,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/50.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/50.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "50",
       "desc": "",
       "tags": [],
@@ -159,8 +433,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/51.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/51.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "51",
       "desc": "",
       "tags": [],
@@ -169,8 +445,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/52.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/52.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "52",
       "desc": "",
       "tags": [],
@@ -179,8 +457,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/54.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/54.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "54",
       "desc": "",
       "tags": [],
@@ -189,8 +469,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/56.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/56.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "56",
       "desc": "",
       "tags": [],
@@ -199,8 +481,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/57.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/57.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "57",
       "desc": "",
       "tags": [],
@@ -209,8 +493,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/59.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/59.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "59",
       "desc": "",
       "tags": [],
@@ -219,8 +505,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/61.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/61.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "61",
       "desc": "",
       "tags": [],
@@ -229,8 +517,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/62.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/62.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "62",
       "desc": "",
       "tags": [],
@@ -239,8 +529,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/63.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/63.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "63",
       "desc": "",
       "tags": [],
@@ -249,8 +541,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/64.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/64.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "64",
       "desc": "",
       "tags": [],
@@ -259,8 +553,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/65.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/65.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "65",
       "desc": "",
       "tags": [],
@@ -269,8 +565,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/66.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/66.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "66",
       "desc": "",
       "tags": [],
@@ -279,8 +577,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/68.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/68.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "68",
       "desc": "",
       "tags": [],
@@ -289,8 +589,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/69.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/69.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "69",
       "desc": "",
       "tags": [],
@@ -299,8 +601,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/70.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/70.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "70",
       "desc": "",
       "tags": [],
@@ -309,8 +613,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/71.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/71.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "71",
       "desc": "",
       "tags": [],
@@ -319,8 +625,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/72.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/72.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "72",
       "desc": "",
       "tags": [],
@@ -329,8 +637,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/73.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/73.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "73",
       "desc": "",
       "tags": [],
@@ -339,8 +649,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/74.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/74.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "74",
       "desc": "",
       "tags": [],
@@ -349,8 +661,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/75.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/75.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "75",
       "desc": "",
       "tags": [],
@@ -359,8 +673,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/76.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/76.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "76",
       "desc": "",
       "tags": [],
@@ -369,8 +685,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/Image_1765355002501.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/Image_1765355002501.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "神秘NJ",
       "desc": "强力NJ！！！",
       "tags": [
@@ -382,8 +700,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/NJ/mmexport1765541742878.jpg",
-      "category": "NJ",
+      "file": "gallery/HY/NJ/mmexport1765541742878.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "HY/NJ",
       "title": "mmexport1765541742878",
       "desc": "",
       "tags": [],
@@ -392,8 +712,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/100.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/100.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "100",
       "desc": "",
       "tags": [],
@@ -402,8 +724,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/101.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/101.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "101",
       "desc": "",
       "tags": [],
@@ -412,8 +736,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/102.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/102.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "102",
       "desc": "",
       "tags": [],
@@ -422,8 +748,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/103.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/103.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "103",
       "desc": "",
       "tags": [],
@@ -432,8 +760,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/105.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/105.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "105",
       "desc": "",
       "tags": [],
@@ -442,8 +772,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/106.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/106.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "106",
       "desc": "",
       "tags": [],
@@ -452,8 +784,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/107.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/107.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "107",
       "desc": "",
       "tags": [],
@@ -462,8 +796,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/108.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/108.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "108",
       "desc": "",
       "tags": [],
@@ -472,8 +808,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/111.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/111.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "111",
       "desc": "",
       "tags": [],
@@ -482,8 +820,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/112.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/112.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "112",
       "desc": "",
       "tags": [],
@@ -492,8 +832,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/113.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/113.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "113",
       "desc": "",
       "tags": [],
@@ -502,8 +844,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/116.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/116.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "116",
       "desc": "",
       "tags": [],
@@ -512,8 +856,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/117.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/117.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "117",
       "desc": "",
       "tags": [],
@@ -522,8 +868,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/118.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/118.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "118",
       "desc": "",
       "tags": [],
@@ -532,8 +880,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/119.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/119.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "119",
       "desc": "",
       "tags": [],
@@ -542,8 +892,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/120.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/120.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "120",
       "desc": "",
       "tags": [],
@@ -552,8 +904,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/121.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/121.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "121",
       "desc": "",
       "tags": [],
@@ -562,8 +916,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/122.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/122.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "122",
       "desc": "",
       "tags": [],
@@ -572,8 +928,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/123.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/123.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "123",
       "desc": "",
       "tags": [],
@@ -582,8 +940,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/128.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/128.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "128",
       "desc": "",
       "tags": [],
@@ -592,8 +952,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/129.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/129.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "129",
       "desc": "",
       "tags": [],
@@ -602,8 +964,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/130.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/130.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "130",
       "desc": "",
       "tags": [],
@@ -612,8 +976,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/131.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/131.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "131",
       "desc": "",
       "tags": [],
@@ -622,8 +988,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/133.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/133.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "133",
       "desc": "",
       "tags": [],
@@ -632,8 +1000,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/134.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/134.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "134",
       "desc": "",
       "tags": [],
@@ -642,8 +1012,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/135.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/135.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "135",
       "desc": "",
       "tags": [],
@@ -652,8 +1024,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/136.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/136.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "136",
       "desc": "",
       "tags": [],
@@ -662,8 +1036,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/138.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/138.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "138",
       "desc": "",
       "tags": [],
@@ -672,8 +1048,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/142.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/142.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "142",
       "desc": "",
       "tags": [],
@@ -682,8 +1060,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/143.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/143.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "143",
       "desc": "",
       "tags": [],
@@ -692,8 +1072,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/144.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/144.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "144",
       "desc": "",
       "tags": [],
@@ -702,8 +1084,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/145.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/145.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "145",
       "desc": "",
       "tags": [],
@@ -712,8 +1096,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/147.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/147.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "147",
       "desc": "",
       "tags": [],
@@ -722,8 +1108,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/148.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/148.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "148",
       "desc": "",
       "tags": [],
@@ -732,8 +1120,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/149.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/149.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "149",
       "desc": "",
       "tags": [],
@@ -742,8 +1132,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/150.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/150.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "150",
       "desc": "",
       "tags": [],
@@ -752,8 +1144,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/153.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/153.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "153",
       "desc": "",
       "tags": [],
@@ -762,8 +1156,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/157.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/157.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "157",
       "desc": "",
       "tags": [],
@@ -772,8 +1168,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/158.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/158.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "158",
       "desc": "",
       "tags": [],
@@ -782,8 +1180,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/163.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/163.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "163",
       "desc": "",
       "tags": [],
@@ -792,8 +1192,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/165.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/165.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "165",
       "desc": "",
       "tags": [],
@@ -802,8 +1204,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/168.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/168.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "168",
       "desc": "",
       "tags": [],
@@ -812,8 +1216,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/169.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/169.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "169",
       "desc": "",
       "tags": [],
@@ -822,8 +1228,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/170.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/170.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "170",
       "desc": "",
       "tags": [],
@@ -832,8 +1240,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/171.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/171.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "171",
       "desc": "",
       "tags": [],
@@ -842,8 +1252,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/172.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/172.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "172",
       "desc": "",
       "tags": [],
@@ -852,8 +1264,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/174.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/174.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "174",
       "desc": "",
       "tags": [],
@@ -862,8 +1276,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/1750561496635.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/1750561496635.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "1750561496635",
       "desc": "",
       "tags": [],
@@ -872,8 +1288,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/1750564612418.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/1750564612418.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "1750564612418",
       "desc": "",
       "tags": [],
@@ -882,8 +1300,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/176.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/176.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "176",
       "desc": "",
       "tags": [],
@@ -892,8 +1312,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/1765387141404.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/1765387141404.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "1765387141404",
       "desc": "",
       "tags": [],
@@ -902,8 +1324,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/176718380523383c236e3109f96aec023969d3b7a3543298e98101c5c0abadd1c14fa23738cc2.0.webp",
-      "category": "原神",
+      "file": "gallery/游戏/原神/176718380523383c236e3109f96aec023969d3b7a3543298e98101c5c0abadd1c14fa23738cc2.0.webp",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "176718380523383c236e3109f96aec023969d3b7a3543298e98101c5c0abadd1c14fa23738cc2.0",
       "desc": "",
       "tags": [],
@@ -912,8 +1336,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/177.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/177.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "177",
       "desc": "",
       "tags": [],
@@ -922,8 +1348,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/17706476343493237796b7a71e97cf000b941fdf01dbce8f673ec4173f701b8008ea41c045426.0.webp",
-      "category": "原神",
+      "file": "gallery/游戏/原神/17706476343493237796b7a71e97cf000b941fdf01dbce8f673ec4173f701b8008ea41c045426.0.webp",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "17706476343493237796b7a71e97cf000b941fdf01dbce8f673ec4173f701b8008ea41c045426.0",
       "desc": "",
       "tags": [],
@@ -932,8 +1360,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/178.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/178.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "178",
       "desc": "",
       "tags": [],
@@ -942,8 +1372,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/17844680461735597bdf61d2b684a1217263969ff2e1d225e5a29218c06fabf8503d3df4e404b.0.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/17844680461735597bdf61d2b684a1217263969ff2e1d225e5a29218c06fabf8503d3df4e404b.0.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "17844680461735597bdf61d2b684a1217263969ff2e1d225e5a29218c06fabf8503d3df4e404b.0",
       "desc": "",
       "tags": [],
@@ -952,8 +1384,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/179.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/179.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "179",
       "desc": "",
       "tags": [],
@@ -962,8 +1396,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/180.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/180.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "180",
       "desc": "",
       "tags": [],
@@ -972,8 +1408,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/181.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/181.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "181",
       "desc": "",
       "tags": [],
@@ -982,8 +1420,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/182.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/182.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "182",
       "desc": "",
       "tags": [],
@@ -992,8 +1432,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/183.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/183.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "183",
       "desc": "",
       "tags": [],
@@ -1002,8 +1444,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/184.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/184.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "184",
       "desc": "",
       "tags": [],
@@ -1012,8 +1456,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/192.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/192.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "192",
       "desc": "",
       "tags": [],
@@ -1022,8 +1468,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/194.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/194.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "194",
       "desc": "",
       "tags": [],
@@ -1032,8 +1480,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/20260110134627.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/20260110134627.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "20260110134627",
       "desc": "",
       "tags": [],
@@ -1042,8 +1492,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/20260704103431.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/20260704103431.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "20260704103431",
       "desc": "",
       "tags": [],
@@ -1052,8 +1504,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/20260713010746.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/20260713010746.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "20260713010746",
       "desc": "",
       "tags": [],
@@ -1062,8 +1516,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/20260719022725.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/20260719022725.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "20260719022725",
       "desc": "",
       "tags": [],
@@ -1072,8 +1528,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/20261001211825.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/20261001211825.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "20261001211825",
       "desc": "",
       "tags": [],
@@ -1082,8 +1540,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/20261002114324.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/20261002114324.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "20261002114324",
       "desc": "",
       "tags": [],
@@ -1092,8 +1552,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/20261220121656.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/20261220121656.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "20261220121656",
       "desc": "",
       "tags": [],
@@ -1102,8 +1564,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/202641963840518.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/202641963840518.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "202641963840518",
       "desc": "",
       "tags": [],
@@ -1112,8 +1576,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/20264196405316.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/20264196405316.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "20264196405316",
       "desc": "",
       "tags": [],
@@ -1122,8 +1588,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/243.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/243.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "243",
       "desc": "",
       "tags": [],
@@ -1132,8 +1600,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/244.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/244.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "244",
       "desc": "",
       "tags": [],
@@ -1142,8 +1612,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/293.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/293.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "293",
       "desc": "",
       "tags": [],
@@ -1152,8 +1624,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/305.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/305.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "305",
       "desc": "",
       "tags": [],
@@ -1162,8 +1636,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/78.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/78.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "78",
       "desc": "",
       "tags": [],
@@ -1172,8 +1648,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/79.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/79.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "79",
       "desc": "",
       "tags": [],
@@ -1182,8 +1660,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/80.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/80.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "80",
       "desc": "",
       "tags": [],
@@ -1192,8 +1672,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/82.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/82.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "82",
       "desc": "",
       "tags": [],
@@ -1202,8 +1684,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/83.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/83.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "83",
       "desc": "",
       "tags": [],
@@ -1212,8 +1696,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/84.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/84.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "84",
       "desc": "",
       "tags": [],
@@ -1222,8 +1708,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/85.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/85.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "85",
       "desc": "",
       "tags": [],
@@ -1232,8 +1720,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/86.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/86.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "86",
       "desc": "",
       "tags": [],
@@ -1242,8 +1732,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/87.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/87.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "87",
       "desc": "",
       "tags": [],
@@ -1252,8 +1744,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/88.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/88.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "88",
       "desc": "",
       "tags": [],
@@ -1262,8 +1756,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/89.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/89.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "89",
       "desc": "",
       "tags": [],
@@ -1272,8 +1768,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/90.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/90.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "90",
       "desc": "",
       "tags": [],
@@ -1282,8 +1780,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/91.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/91.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "91",
       "desc": "",
       "tags": [],
@@ -1292,8 +1792,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/92.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/92.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "92",
       "desc": "",
       "tags": [],
@@ -1302,8 +1804,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/93.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/93.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "93",
       "desc": "",
       "tags": [],
@@ -1312,8 +1816,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/95.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/95.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "95",
       "desc": "",
       "tags": [],
@@ -1322,8 +1828,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/96.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/96.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "96",
       "desc": "",
       "tags": [],
@@ -1332,8 +1840,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/98.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/98.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "98",
       "desc": "",
       "tags": [],
@@ -1342,8 +1852,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/99.jpg",
-      "category": "原神",
+      "file": "gallery/游戏/原神/99.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "99",
       "desc": "",
       "tags": [],
@@ -1352,8 +1864,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/GenshinImpactPhoto2026_12_6 10_25_20.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/GenshinImpactPhoto2026_12_6 10_25_20.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "GenshinImpactPhoto2026_12_6 10_25_20",
       "desc": "",
       "tags": [],
@@ -1362,8 +1876,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/GenshinImpactPhoto2026_12_6 10_38_35.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/GenshinImpactPhoto2026_12_6 10_38_35.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "GenshinImpactPhoto2026_12_6 10_38_35",
       "desc": "",
       "tags": [],
@@ -1372,8 +1888,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/GenshinImpactPhoto2026_12_6 10_40_28.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/GenshinImpactPhoto2026_12_6 10_40_28.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "GenshinImpactPhoto2026_12_6 10_40_28",
       "desc": "",
       "tags": [],
@@ -1382,8 +1900,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/GenshinImpactPhoto2026_12_6 10_44_20.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/GenshinImpactPhoto2026_12_6 10_44_20.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "GenshinImpactPhoto2026_12_6 10_44_20",
       "desc": "",
       "tags": [],
@@ -1392,8 +1912,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/GenshinImpactPhoto2026_12_6 11_20_03.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/GenshinImpactPhoto2026_12_6 11_20_03.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "GenshinImpactPhoto2026_12_6 11_20_03",
       "desc": "",
       "tags": [],
@@ -1402,8 +1924,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/GenshinImpactPhoto2026_12_6 11_22_03.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/GenshinImpactPhoto2026_12_6 11_22_03.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "GenshinImpactPhoto2026_12_6 11_22_03",
       "desc": "",
       "tags": [],
@@ -1412,8 +1936,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/Image_1770705612610_694.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/Image_1770705612610_694.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "Image_1770705612610_694",
       "desc": "",
       "tags": [],
@@ -1422,8 +1948,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/IMG_0097.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/IMG_0097.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "IMG_0097",
       "desc": "",
       "tags": [],
@@ -1432,8 +1960,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/IMG_0098.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/IMG_0098.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "IMG_0098",
       "desc": "",
       "tags": [],
@@ -1442,8 +1972,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/IMG_0099.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/IMG_0099.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "IMG_0099",
       "desc": "",
       "tags": [],
@@ -1452,8 +1984,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/IMG_0100.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/IMG_0100.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "IMG_0100",
       "desc": "",
       "tags": [],
@@ -1462,8 +1996,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/IMG_0101.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/IMG_0101.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "IMG_0101",
       "desc": "",
       "tags": [],
@@ -1472,8 +2008,10 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/IMG_0102.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/IMG_0102.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "IMG_0102",
       "desc": "",
       "tags": [],
@@ -1482,13 +2020,687 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/原神/IMG_0103.png",
-      "category": "原神",
+      "file": "gallery/游戏/原神/IMG_0103.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/原神",
       "title": "IMG_0103",
       "desc": "",
       "tags": [],
       "order": null,
       "name": "IMG_0103",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/1765079189742.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "1765079189742",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "1765079189742",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/1780202668606.png",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "1780202668606",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "1780202668606",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/1781276014138.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "1781276014138",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "1781276014138",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/1781276019025.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "1781276019025",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "1781276019025",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/17855886594867305c67dd54e5b36ff0d61061551c942cd8e8d6db82ae1416266ab2dd8b81083.0.gif",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "17855886594867305c67dd54e5b36ff0d61061551c942cd8e8d6db82ae1416266ab2dd8b81083.0",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "17855886594867305c67dd54e5b36ff0d61061551c942cd8e8d6db82ae1416266ab2dd8b81083.0",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/314.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "314",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "314",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/315.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "315",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "315",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/316.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "316",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "316",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/317.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "317",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "317",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/318.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "318",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "318",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/319.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "319",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "319",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/320.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "320",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "320",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/322.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "322",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "322",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/323.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "323",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "323",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/325.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "325",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "325",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/326.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "326",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "326",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/327.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "327",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "327",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/328.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "328",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "328",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/329.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "329",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "329",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/330.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "330",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "330",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/331.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "331",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "331",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/332.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "332",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "332",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/333.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "333",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "333",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/334.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "334",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "334",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/335.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "335",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "335",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/336.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "336",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "336",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/337.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "337",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "337",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/338.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "338",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "338",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/339.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "339",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "339",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/340.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "340",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "340",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/341.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "341",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "341",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/342.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "342",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "342",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/343.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "343",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "343",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/344.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "344",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "344",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/345.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "345",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "345",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/346.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "346",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "346",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/348.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "348",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "348",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/350.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "350",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "350",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/351.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "351",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "351",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/352.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "352",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "352",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/353.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "353",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "353",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/354.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "354",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "354",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/355.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "355",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "355",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/356.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "356",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "356",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/361.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "361",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "361",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/362.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "362",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "362",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/364.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "364",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "364",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/365.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "365",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "365",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/366.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "366",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "366",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/367.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "367",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "367",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/368.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "368",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "368",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/369.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "369",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "369",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/370.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "370",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "370",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/371.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "371",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "371",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/372.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "372",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "372",
+      "password": ""
+    },
+    {
+      "file": "gallery/游戏/崩铁/StarRail_Image_1771282576.png.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "游戏/崩铁",
+      "title": "StarRail_Image_1771282576.png",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "StarRail_Image_1771282576.png",
       "password": ""
     }
   ]

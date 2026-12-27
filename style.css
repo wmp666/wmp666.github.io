@@ -1131,6 +1131,45 @@ html[data-theme="dark"] .site-card.layui-card {
     }
 }
 
+/* 密码弹窗 */
+.gallery-pwd {
+    padding: 16px 20px 18px;
+    box-sizing: border-box;
+}
+.gallery-pwd-tip {
+    margin: 0 0 10px;
+    font-size: 13px;
+    color: var(--text-light);
+}
+.gallery-pwd-input {
+    width: 100%;
+    height: 36px;
+    line-height: 36px;
+    padding: 0 10px;
+    font-size: 14px;
+}
+.gallery-pwd-error {
+    height: 18px;
+    line-height: 18px;
+    margin: 6px 0 0;
+    font-size: 12px;
+    color: var(--error);
+    opacity: 0;
+    transition: opacity .2s ease;
+}
+.gallery-pwd-error.show {
+    opacity: 1;
+}
+.gallery-pwd-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 12px;
+}
+.gallery-pwd-actions .layui-btn {
+    margin: 0;
+}
+
 /* ============================================================
    图库（showImage.html）
    ============================================================ */
@@ -1166,7 +1205,7 @@ html[data-theme="dark"] .site-card.layui-card {
     color: var(--text-light);
     transition: transform .2s ease;
 }
-.gallery-category.is-collapsed .gallery-category-arrow {
+.gallery-category.is-collapsed > .gallery-category-head .gallery-category-arrow {
     transform: rotate(-90deg);
 }
 
@@ -1222,22 +1261,46 @@ html[data-theme="dark"] .site-card.layui-card {
     color: var(--text-light);
     line-height: 1.5;
 }
-.gallery-category.is-collapsed .gallery-category-desc {
+
+.gallery-category.is-collapsed > .gallery-category-desc,
+.gallery-category.is-collapsed > .gallery-category-body {
     display: none;
 }
 
-.gallery-category.is-collapsed .gallery-grid {
-    display: none;
-}
-
-.gallery-category .gallery-grid {
+.gallery-category-body > .gallery-grid {
     margin-bottom: 0;
 }
 
+/* 嵌套子分类 */
+.gallery-children {
+    margin-top: 18px;
+    padding-left: 16px;
+    border-left: 1px dashed var(--border-color);
+}
+
+.gallery-children > .gallery-category {
+    margin-bottom: 18px;
+}
+.gallery-children > .gallery-category:last-child {
+    margin-bottom: 0;
+}
+
+.gallery-children .gallery-category-title {
+    font-size: 15px;
+}
+
+.gallery-children .gallery-category-head {
+    margin-bottom: 10px;
+}
+
+/* 媒体卡片 */
 .gallery-card {
     position: relative;
     overflow: hidden;
     cursor: zoom-in;
+}
+.gallery-card[data-type="video"] {
+    cursor: pointer;
 }
 .gallery-card:focus-visible {
     outline: 2px solid var(--primary-blue);
@@ -1259,12 +1322,41 @@ html[data-theme="dark"] .site-card.layui-card {
     display: block;
     transition: transform .45s ease, filter .3s ease;
 }
+.gallery-thumb-video {
+    object-fit: cover;
+    background: #000;
+    pointer-events: none;
+}
 .gallery-card:hover .gallery-thumb {
     transform: scale(1.04);
 }
 
+.gallery-play-badge {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: rgba(15, 23, 42, .62);
+    color: #fff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .25);
+    pointer-events: none;
+    transition: transform .2s ease, opacity .2s ease;
+}
+.gallery-card:hover .gallery-play-badge {
+    transform: scale(1.08);
+}
+.gallery-card.is-locked .gallery-play-badge {
+    opacity: 0;
+}
+
 .gallery-thumb-wrap.is-error::after {
-    content: "图片加载失败";
+    content: "预览加载失败";
     position: absolute;
     inset: 0;
     display: flex;
@@ -1274,7 +1366,7 @@ html[data-theme="dark"] .site-card.layui-card {
     color: var(--text-light);
 }
 
-/* 锁定图片 */
+/* 锁定媒体 */
 .gallery-lock-overlay {
     position: absolute;
     inset: 0;
@@ -1373,7 +1465,6 @@ html[data-theme="dark"] .site-card.layui-card {
     padding: 2px 7px;
 }
 
-/* 空分类占位 */
 .gallery-empty {
     grid-column: 1 / -1;
     padding: 18px;
@@ -1384,9 +1475,30 @@ html[data-theme="dark"] .site-card.layui-card {
     border-radius: 12px;
 }
 
+/* 视频播放弹窗 */
+.gallery-video-wrap {
+    background: #000;
+    padding: 8px;
+    border-radius: 0 0 var(--radius) var(--radius);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.gallery-video-player {
+    display: block;
+    max-width: 100%;
+    max-height: 76vh;
+    width: auto;
+    height: auto;
+    background: #000;
+    border-radius: 6px;
+    outline: none;
+}
+
 /* 密码弹窗 */
 .gallery-pwd {
-    padding: 4px 2px 0;
+    padding: 16px 20px 18px;
+    box-sizing: border-box;
 }
 .gallery-pwd-tip {
     margin: 0 0 10px;
@@ -1415,8 +1527,8 @@ html[data-theme="dark"] .site-card.layui-card {
 .gallery-pwd-actions {
     display: flex;
     justify-content: flex-end;
-    gap: 8px;
-    margin-top: 8px;
+    gap: 10px;
+    margin-top: 12px;
 }
 .gallery-pwd-actions .layui-btn {
     margin: 0;
