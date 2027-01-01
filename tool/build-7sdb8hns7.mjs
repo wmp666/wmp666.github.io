@@ -141,6 +141,8 @@ function build() {
       tags: normalizeTags(itemMeta.tags),
       order: normalizeOrder(itemMeta.order),
       password: normalizePassword(itemMeta.password),
+      collapsed: itemMeta.collapsed === true,
+      collapsible: itemMeta.collapsible !== false,
     });
 
     sentList.push(fileName);

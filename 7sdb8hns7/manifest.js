@@ -1,6 +1,6 @@
 /* 自动生成，请勿手改。运行 node tool/build-7sdb8hns7.mjs 更新 */
 window.SENTENCE_MANIFEST = {
-  "generatedAt": "2027-01-01T04:52:45.812Z",
+  "generatedAt": "2027-01-01T04:59:45.561Z",
   "config": {
     "description": "",
     "titleChars": "",
@@ -41,7 +41,9 @@ window.SENTENCE_MANIFEST = {
         "细菌"
       ],
       "order": 1,
-      "password": ""
+      "password": "",
+      "collapsed": false,
+      "collapsible": true
     },
     {
       "file": "HY/10.txt",
@@ -54,7 +56,9 @@ window.SENTENCE_MANIFEST = {
         "语文"
       ],
       "order": null,
-      "password": ""
+      "password": "",
+      "collapsed": false,
+      "collapsible": true
     },
     {
       "file": "HY/2.txt",
@@ -68,7 +72,9 @@ window.SENTENCE_MANIFEST = {
         "物理"
       ],
       "order": null,
-      "password": ""
+      "password": "",
+      "collapsed": false,
+      "collapsible": true
     },
     {
       "file": "HY/3.txt",
@@ -81,7 +87,9 @@ window.SENTENCE_MANIFEST = {
         "旧英语"
       ],
       "order": null,
-      "password": ""
+      "password": "",
+      "collapsed": false,
+      "collapsible": true
     },
     {
       "file": "HY/4.txt",
@@ -95,7 +103,9 @@ window.SENTENCE_MANIFEST = {
         "化学"
       ],
       "order": null,
-      "password": ""
+      "password": "",
+      "collapsed": false,
+      "collapsible": true
     },
     {
       "file": "HY/5.txt",
@@ -108,7 +118,9 @@ window.SENTENCE_MANIFEST = {
         "--"
       ],
       "order": null,
-      "password": ""
+      "password": "",
+      "collapsed": false,
+      "collapsible": true
     },
     {
       "file": "HY/6.txt",
@@ -122,7 +134,9 @@ window.SENTENCE_MANIFEST = {
         "26校长"
       ],
       "order": null,
-      "password": ""
+      "password": "",
+      "collapsed": false,
+      "collapsible": true
     },
     {
       "file": "HY/7.txt",
@@ -135,7 +149,9 @@ window.SENTENCE_MANIFEST = {
         "未知"
       ],
       "order": null,
-      "password": ""
+      "password": "",
+      "collapsed": false,
+      "collapsible": true
     },
     {
       "file": "HY/8.txt",
@@ -148,7 +164,9 @@ window.SENTENCE_MANIFEST = {
         "生物"
       ],
       "order": null,
-      "password": ""
+      "password": "",
+      "collapsed": false,
+      "collapsible": true
     },
     {
       "file": "HY/9.txt",
@@ -161,7 +179,9 @@ window.SENTENCE_MANIFEST = {
         "新英语"
       ],
       "order": null,
-      "password": ""
+      "password": "",
+      "collapsed": false,
+      "collapsible": true
     }
   ]
 };

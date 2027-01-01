@@ -509,3 +509,81 @@ html[data-theme="dark"] .sentence-card.is-important .sentence-index {
         flex: 1 1 0;
     }
 }
+
+/* ============================================================
+   文本块折叠头与状态
+   ============================================================ */
+
+.sentence-file-head {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 10px 2px;
+    padding: 4px 10px 4px 6px;
+    border-radius: 8px;
+    cursor: pointer;
+    user-select: none;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-light);
+    transition: background-color .18s ease, color .18s ease;
+    outline: none;
+}
+
+.sentence-file-head:hover {
+    background: var(--surface-muted);
+    color: var(--text-color);
+}
+
+.sentence-file-head:focus-visible {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+.sentence-file-head .sentence-category-arrow {
+    width: 14px;
+    height: 14px;
+}
+
+.sentence-file-block.is-collapsed > .sentence-file-head {
+    margin-bottom: 0;
+}
+
+.sentence-file-block.is-collapsed > .sentence-file-head .sentence-category-arrow {
+    transform: rotate(-90deg);
+}
+
+.sentence-file-block.is-collapsed > .sentence-file-body {
+    display: none;
+}
+
+.sentence-file-block.is-fixed > .sentence-file-head {
+    cursor: default;
+}
+
+.sentence-file-block.is-fixed > .sentence-file-head:hover {
+    background: transparent;
+}
+
+.sentence-file-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text-light);
+    background: var(--surface-muted);
+    border: 1px solid var(--border-color);
+}
+
+/* 原来的 file-title 如果仍被引用则保持基线，新的折叠头内用 inline */
+.sentence-file-head .sentence-file-title {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 600;
+    color: inherit;
+}
