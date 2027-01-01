@@ -1,7 +1,7 @@
 /* 自动生成，请勿手改。运行 node tool/build-gallery.mjs 更新 */
 window.GALLERY_DATA = {
-  "generatedAt": "2027-01-01T02:32:10.745Z",
-  "categories":{
+  "generatedAt": "2027-01-01T16:50:02.118Z",
+  "categories": {
     "HY/HAX": {
       "title": "2号人物",
       "description": "狗熊的各种照片",
@@ -32,6 +32,14 @@ window.GALLERY_DATA = {
       "password": "",
       "collapsed": true,
       "order": 1,
+      "hidden": false
+    },
+    "未分类": {
+      "title": "未分类",
+      "description": "",
+      "password": "",
+      "collapsed": false,
+      "order": null,
       "hidden": false
     }
   },
@@ -241,18 +249,6 @@ window.GALLERY_DATA = {
       "password": ""
     },
     {
-      "file": "gallery/游戏/崩铁/SVID_20260424_225137_1.mp4",
-      "type": "video",
-      "poster": null,
-      "category": "游戏/崩铁",
-      "title": "SVID_20260424_225137_1",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "SVID_20260424_225137_1",
-      "password": ""
-    },
-    {
       "file": "gallery/游戏/崩铁/SVID_20260425_200232_1.mp4",
       "type": "video",
       "poster": null,
@@ -262,210 +258,6 @@ window.GALLERY_DATA = {
       "tags": [],
       "order": null,
       "name": "SVID_20260425_200232_1",
-      "password": ""
-    },
-    {
-      "file": "gallery/游戏/崩铁/SVID_20260426_145128_1.mp4",
-      "type": "video",
-      "poster": null,
-      "category": "游戏/崩铁",
-      "title": "SVID_20260426_145128_1",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "SVID_20260426_145128_1",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/1765505697375.png",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "1765505697375",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "1765505697375",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/1772818358106.png",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "1772818358106",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "1772818358106",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/45.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "45",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "45",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/46.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "46",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "46",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/48.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "48",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "48",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/50.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "50",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "50",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/51.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "51",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "51",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/52.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "52",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "52",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/54.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "54",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "54",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/56.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "56",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "56",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/59.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "59",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "59",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/61.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "61",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "61",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/62.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "62",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "62",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/66.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "66",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "66",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/69.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "69",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "69",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/76.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "76",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "76",
       "password": ""
     },
     {
@@ -490,18 +282,6 @@ window.GALLERY_DATA = {
       "tags": [],
       "order": null,
       "name": "DSC_2824",
-      "password": ""
-    },
-    {
-      "file": "gallery/HY/image_1797242868844.jpg",
-      "type": "image",
-      "poster": null,
-      "category": "HY",
-      "title": "image_1797242868844",
-      "desc": "",
-      "tags": [],
-      "order": null,
-      "name": "image_1797242868844",
       "password": ""
     },
     {
@@ -913,6 +693,18 @@ window.GALLERY_DATA = {
       "tags": [],
       "order": null,
       "name": "mmexport1765541742878",
+      "password": ""
+    },
+    {
+      "file": "gallery/image_1797242868844.jpg",
+      "type": "image",
+      "poster": null,
+      "category": "未分类",
+      "title": "image_1797242868844",
+      "desc": "",
+      "tags": [],
+      "order": null,
+      "name": "image_1797242868844",
       "password": ""
     },
     {
