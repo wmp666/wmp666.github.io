@@ -1,15 +1,7 @@
 /* 自动生成，请勿手改。运行 node tool/build-gallery.mjs 更新 */
 window.GALLERY_DATA = {
   "generatedAt": "2027-01-01T02:32:10.745Z",
-  "categories": {
-    "HY": {
-      "title": "1号人物",
-      "description": "NJ的各种照片",
-      "password": "nj",
-      "collapsed": true,
-      "order": 1,
-      "hidden": false
-    },
+  "categories":{
     "HY/HAX": {
       "title": "2号人物",
       "description": "狗熊的各种照片",
