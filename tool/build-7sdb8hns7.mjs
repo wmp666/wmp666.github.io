@@ -78,6 +78,7 @@ function build() {
 
   const dirSet = collectDirs(DIR, '', new Set());
   const catConfigs = {};
+
   for (const rel of dirSet) {
     const key = rel === '' ? UNCATEGORIZED : rel;
     const dirPath = path.join(DIR, ...(rel ? rel.split('/') : []));
@@ -94,6 +95,7 @@ function build() {
       title: normalizeText(meta.title, key === UNCATEGORIZED ? UNCATEGORIZED : key),
       description: typeof meta.description === 'string' ? meta.description : '',
       collapsed: meta.collapsed === true,
+      collapsible: meta.collapsible !== false,
       hidden: meta.hidden === true,
       order: normalizeOrder(meta.order),
       password: normalizePassword(meta.password),
@@ -156,6 +158,7 @@ function build() {
       title: normalizeText(cfg.title, key === UNCATEGORIZED ? UNCATEGORIZED : key),
       description: typeof cfg.description === 'string' ? cfg.description : '',
       collapsed: cfg.collapsed === true,
+      collapsible: cfg.collapsible !== false,
       hidden: cfg.hidden === true,
       order: normalizeOrder(cfg.order),
       password: normalizePassword(cfg.password),

@@ -1,6 +1,6 @@
 /* 自动生成，请勿手改。运行 node tool/build-7sdb8hns7.mjs 更新 */
 window.SENTENCE_MANIFEST = {
-  "generatedAt": "2027-01-01T04:25:46.429Z",
+  "generatedAt": "2027-01-01T04:52:45.812Z",
   "config": {
     "description": "",
     "titleChars": "",
@@ -23,9 +23,10 @@ window.SENTENCE_MANIFEST = {
       "title": "HY",
       "description": "",
       "collapsed": false,
+      "collapsible": true,
       "hidden": false,
-      "order": null,
-      "password": ""
+      "order": 1,
+      "password": "hy"
     }
   },
   "items": [

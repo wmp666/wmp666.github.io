@@ -440,3 +440,72 @@ html[data-theme="dark"] .sentence-card.is-important .sentence-index {
     padding: 1px 5px;
     border-radius: 4px;
 }
+
+/* ============================================================
+   任意层级文件夹折叠 / 不可折叠 / 全部折叠工具栏
+   ============================================================ */
+
+/* 所有内嵌文件夹都支持折叠，虚线缩进只影响子层级 */
+.sentence-children .sentence-category {
+    position: relative;
+}
+
+.sentence-children .sentence-category-head {
+    cursor: pointer;
+}
+
+/* 不可折叠文件夹 */
+.sentence-category.is-fixed > .sentence-category-head {
+    cursor: default;
+}
+
+.sentence-category.is-fixed > .sentence-category-head:hover {
+    background: transparent;
+}
+
+.sentence-category-arrow-placeholder {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    flex: 0 0 auto;
+}
+
+/* 全部折叠 / 全部展开按钮 */
+.sentence-fold-toolbar {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-left: auto;
+}
+
+.sentence-fold-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 8px;
+    border: 1px solid var(--border-color);
+    background: var(--card-bg);
+    color: var(--text-light);
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: color .18s ease, border-color .18s ease, background-color .18s ease;
+}
+
+.sentence-fold-btn:hover {
+    color: var(--primary-blue);
+    border-color: var(--primary-blue);
+    background: var(--surface-muted);
+}
+
+@media (max-width: 768px) {
+    .sentence-fold-toolbar {
+        margin-left: 0;
+        width: 100%;
+    }
+    .sentence-fold-btn {
+        flex: 1 1 0;
+    }
+}

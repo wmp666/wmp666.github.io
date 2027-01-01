@@ -1,8 +1,8 @@
 /**
  * 7sdb8hns7 句子页脚本
  * - 运行时 fetch 直接读取 txt（索引不含正文）
- * - 文件夹嵌套显示，文件夹可由 _category.json / _folder.json 配置
- * - 默认不显示 txt 文件名，仅同名 json 显式配置 title 时才显示标题
+ * - 文件夹嵌套显示，任意层级文件夹均可选择折叠/展开
+ * - 文件夹可由 _category.json / _folder.json 配置（含 collapsed / collapsible）
  * - 普通+重点一组、特殊独立一组，独立编号、可折叠、虚线缩进
  */
 (function () {
@@ -340,10 +340,16 @@
         });
         return n;
     }
-    function isCollapsed(path, locked) {
+    function isNodeCollapsible(node) {
+        var meta = node.meta || {};
+        return meta.collapsible !== false;
+    }
+    function isCollapsed(node, locked) {
+        if (!isNodeCollapsible(node)) return false;
         if (locked) return true;
+        var path = node.path;
         if (Object.prototype.hasOwnProperty.call(collapsedState, path)) return collapsedState[path] === true;
-        var meta = categories[path] || {};
+        var meta = node.meta || {};
         return meta.collapsed === true;
     }
 
@@ -410,7 +416,6 @@
         mainGroup.forEach(function (s, i) { s._index = i + 1; });
         specialGroup.forEach(function (s, i) { s._index = i + 1; });
 
-        // 只有同名 json 显式配置了 title 才显示，默认不显示 txt 文件名
         var showTitle = item.hasTitle === true && item.title && item.title !== folderTitle;
 
         var searchHaystack = (folderTitle + ' ' + (showTitle ? item.title : '') + ' ' + item.description + ' '
@@ -459,21 +464,37 @@
 
         var password = meta.password || '';
         var locked = !!password && !isUnlocked('category:' + node.path);
-        var collapsed = isCollapsed(node.path, locked);
+        var collapsible = isNodeCollapsible(node);
+        var collapsed = isCollapsed(node, locked);
         var title = getCategoryTitle(node.path);
         var desc = typeof meta.description === 'string' ? meta.description : '';
         var count = countItems(node);
 
         var html = '';
-        html += '<section class="sentence-category' + (locked ? ' is-locked' : '') + (collapsed ? ' is-collapsed' : '') + '"'
+        html += '<section class="sentence-category'
+            + (locked ? ' is-locked' : '')
+            + (collapsed ? ' is-collapsed' : '')
+            + (!collapsible ? ' is-fixed' : '')
+            + '"'
             + ' data-category="' + escapeHtml(node.path) + '"'
             + ' data-locked="' + (locked ? 'true' : 'false') + '"'
-            + ' data-collapsed="' + (collapsed ? 'true' : 'false') + '">';
+            + ' data-collapsed="' + (collapsed ? 'true' : 'false') + '"'
+            + ' data-collapsible="' + (collapsible ? 'true' : 'false') + '">';
 
-        html += '<div class="sentence-category-head" role="button" tabindex="0" aria-expanded="' + (!collapsed) + '">';
-        html += arrowSvg();
+        html += '<div class="sentence-category-head"'
+            + (collapsible ? ' role="button" tabindex="0"' : '')
+            + ' aria-expanded="' + (!collapsed) + '"'
+            + ' title="' + (collapsible ? (collapsed ? '点击展开文件夹' : '点击折叠文件夹') : '该文件夹不可折叠') + '">';
+
+        if (collapsible) {
+            html += arrowSvg();
+        } else {
+            html += '<span class="sentence-category-arrow-placeholder"></span>';
+        }
+
         html += '<h3 class="sentence-category-title">' + escapeHtml(title) + '</h3>';
         html += '<span class="sentence-category-count">' + count + '</span>';
+
         if (locked) html += '<span class="sentence-category-lock" title="需要密码">' + lockSvg(14) + '</span>';
         html += '</div>';
 
@@ -516,6 +537,16 @@
         return html;
     }
 
+    function collectTreeNodes(node, out) {
+        out = out || [];
+        node.children.forEach(function (c) {
+            if (c.meta && c.meta.hidden === true) return;
+            out.push(c);
+            collectTreeNodes(c, out);
+        });
+        return out;
+    }
+
     function renderAll() {
         var root = byId(ROOT_ID);
         if (!root) return;
@@ -556,7 +587,38 @@
         });
 
         root.innerHTML = html || '<div class="sentence-no-result">暂无内容</div>';
+        ensureFolderToolbar(topNodes);
         applySearch();
+    }
+
+    /* ---------- 全部折叠 / 全部展开 ---------- */
+    function ensureFolderToolbar(topNodes) {
+        var header = qs('.sentence-header');
+        if (!header || byId('sentence-fold-toolbar')) return;
+
+        var bar = document.createElement('div');
+        bar.id = 'sentence-fold-toolbar';
+        bar.className = 'sentence-fold-toolbar';
+        bar.innerHTML = '<button type="button" class="sentence-fold-btn" data-action="collapse-all">全部折叠</button>'
+            + '<button type="button" class="sentence-fold-btn" data-action="expand-all">全部展开</button>';
+        header.appendChild(bar);
+
+        bar.addEventListener('click', function (e) {
+            var btn = closest(e.target, '.sentence-fold-btn');
+            if (!btn) return;
+            var action = btn.getAttribute('data-action');
+            var collapse = action === 'collapse-all';
+
+            qsa('.sentence-category[data-collapsible="true"]', byId(ROOT_ID)).forEach(function (sec) {
+                if (sec.getAttribute('data-locked') === 'true') return;
+                var path = sec.getAttribute('data-category');
+                collapsedState[path] = collapse;
+                sec.classList.toggle('is-collapsed', collapse);
+                sec.setAttribute('data-collapsed', collapse ? 'true' : 'false');
+                var head = sec.querySelector(':scope > .sentence-category-head');
+                if (head) head.setAttribute('aria-expanded', collapse ? 'false' : 'true');
+            });
+        });
     }
 
     /* ---------- 搜索 ---------- */
@@ -586,7 +648,7 @@
             sec.style.display = match ? '' : 'none';
             if (match) {
                 visibleCount++;
-                if (q) {
+                if (q && sec.getAttribute('data-collapsible') === 'true') {
                     sec.classList.remove('is-collapsed');
                     sec.setAttribute('data-collapsed', 'false');
                     var head = sec.querySelector(':scope > .sentence-category-head');
@@ -635,6 +697,10 @@
     function handleCategoryHead(head) {
         var section = closest(head, '.sentence-category');
         if (!section) return;
+
+        var collapsible = section.getAttribute('data-collapsible') !== 'false';
+        if (!collapsible) return;
+
         var path = section.getAttribute('data-category');
         var meta = categories[path] || {};
         var locked = section.getAttribute('data-locked') === 'true';
@@ -655,6 +721,7 @@
         section.classList.toggle('is-collapsed', next);
         section.setAttribute('data-collapsed', next ? 'true' : 'false');
         head.setAttribute('aria-expanded', next ? 'false' : 'true');
+        head.setAttribute('title', next ? '点击展开文件夹' : '点击折叠文件夹');
     }
 
     function handleFileUnlock(block) {
@@ -717,8 +784,10 @@
 
         root.addEventListener('keydown', function (e) {
             if (e.key !== 'Enter' && e.key !== ' ') return;
+
             var subHead = closest(e.target, '.sentence-subgroup-head');
             if (subHead) { e.preventDefault(); handleSubgroupHead(subHead); return; }
+
             var catHead = closest(e.target, '.sentence-category-head');
             if (catHead) { e.preventDefault(); handleCategoryHead(catHead); }
         });
